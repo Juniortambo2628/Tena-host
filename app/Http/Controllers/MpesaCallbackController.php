@@ -24,7 +24,7 @@ class MpesaCallbackController extends Controller
     /**
      * Result of a guest extras payment (ExtrasPaymentService).
      */
-    public function extras(Request $request, ExtrasPaymentService $extras, ?string $token = null): JsonResponse
+    public function extras(Request $request, ExtrasPaymentService $extras, string $token): JsonResponse
     {
         $callback = $request->input('Body.stkCallback');
 
@@ -40,7 +40,7 @@ class MpesaCallbackController extends Controller
     /**
      * Result of a subscription or pay-per-event payment.
      */
-    public function handle(Request $request, SubscriptionService $subscriptionService, ?string $token = null): JsonResponse
+    public function handle(Request $request, SubscriptionService $subscriptionService, string $token): JsonResponse
     {
         $callback = $request->input('Body.stkCallback');
         $resultCode = is_array($callback) && isset($callback['ResultCode']) ? (int) $callback['ResultCode'] : null;
@@ -103,29 +103,19 @@ class MpesaCallbackController extends Controller
      *
      * @param  array<string, mixed>  $callback
      */
-    private function findTransaction(array $callback, ?string $token): ?MpesaTransaction
+    private function findTransaction(array $callback, string $token): ?MpesaTransaction
     {
         $checkoutId = (string) ($callback['CheckoutRequestID'] ?? '');
         if ($checkoutId === '') {
             return null;
         }
 
-        if ($token !== null) {
-            $transaction = MpesaTransaction::where('callback_token', $token)->first();
+        $transaction = MpesaTransaction::where('callback_token', $token)->first();
 
-            return $transaction
-                && MpesaService::tokenMatches($transaction->callback_token, $token)
-                && hash_equals((string) $transaction->CheckoutRequestID, $checkoutId)
-                ? $transaction : null;
-        }
-
-        // The old token-less URL: only prompts sent before tokens existed, for a short while.
-        return MpesaTransaction::whereNull('callback_token')
-            ->where('Status', 'pending')
-            ->where('CheckoutRequestID', $checkoutId)
-            ->where('MerchantRequestID', (string) ($callback['MerchantRequestID'] ?? ''))
-            ->where('created_at', '>=', now()->subMinutes(MpesaService::LEGACY_CALLBACK_MINUTES))
-            ->first();
+        return $transaction
+            && MpesaService::tokenMatches($transaction->callback_token, $token)
+            && hash_equals((string) $transaction->CheckoutRequestID, $checkoutId)
+            ? $transaction : null;
     }
 
     /** Daraja's "received" answer, whatever happened, so Safaricom stops retrying. */

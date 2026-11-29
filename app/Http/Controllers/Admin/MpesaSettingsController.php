@@ -39,8 +39,8 @@ class MpesaSettingsController extends Controller
             'isPlaceholder' => $current['shortcode'] === MpesaService::SANDBOX_SHORTCODE,
             'callbacks' => [
                 // Each payment request adds its own token on the end.
-                'subscriptions' => MpesaService::callbackUrl('mpesa.callback', '{token}'),
-                'extras' => MpesaService::callbackUrl('mpesa.extras.callback', '{token}'),
+                'subscriptions' => str_replace('TOKEN', '{token}', MpesaService::callbackUrl('mpesa.callback', 'TOKEN')),
+                'extras' => str_replace('TOKEN', '{token}', MpesaService::callbackUrl('mpesa.extras.callback', 'TOKEN')),
             ],
             'payouts' => $this->payouts(),
         ]);

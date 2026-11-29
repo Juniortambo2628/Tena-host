@@ -58,20 +58,22 @@ function extrasOrder(): Order
 it('sends each prompt with its own token in the callback URL', function () {
     $url = MpesaService::callbackUrl('mpesa.extras.callback', $this->token);
 
-    expect($url)->toBe(route('mpesa.extras.callback').'/'.$this->token)
+    expect($url)->toBe(url('/api/mpesa/extras/callback/'.$this->token))
+        ->and(MpesaService::callbackUrl('mpesa.callback', $this->token))->toBe(url('/api/mpesa/callback/'.$this->token))
         ->and(MpesaService::newCallbackToken())->not->toBe($this->token)->toHaveLength(64);
+
+    // MPESA_CALLBACK_URL replaces the subscription callback's base.
+    config(['services.mpesa.callback_url' => 'https://tunnel.example/api/mpesa/callback/']);
+    expect(MpesaService::callbackUrl('mpesa.callback', $this->token))->toBe('https://tunnel.example/api/mpesa/callback/'.$this->token);
 });
 
-it('changes nothing without the token or with a wrong one', function (?string $token) {
-    $this->postJson(route('mpesa.callback', $token), stkBody('ws_CO_1', $this->quote['total']))
+it('changes nothing with a wrong token', function () {
+    $this->postJson(route('mpesa.callback', str_repeat('a', 64)), stkBody('ws_CO_1', $this->quote['total']))
         ->assertOk()->assertExactJson(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
 
     expect($this->transaction->fresh()->Status)->toBe('pending')
         ->and($this->host->fresh()->subscribed('default'))->toBeFalse();
-})->with([
-    'no token' => [null],
-    'wrong token' => [str_repeat('a', 64)],
-]);
+});
 
 it('changes nothing with the right token but another CheckoutRequestID', function () {
     $this->postJson(route('mpesa.callback', $this->token), stkBody('ws_CO_OTHER', $this->quote['total']))
@@ -128,32 +130,29 @@ it('logs only the result code and our id, never the phone number', function () {
         ->not->toContain('QKX123');
 });
 
-it('takes the old token-less URL only for prompts sent before tokens, for a short while', function () {
-    $legacy = MpesaTransaction::create([
+it('no longer has token-less callback URLs, even for prompts sent before tokens', function () {
+    $old = MpesaTransaction::create([
         'user_id' => $this->host->id, 'MerchantRequestID' => 'MR-1', 'CheckoutRequestID' => 'ws_CO_OLD',
         'Amount' => $this->quote['total'], 'PhoneNumber' => '254712345678', 'Status' => 'pending', 'meta' => $this->quote,
     ]);
+    $order = extrasOrder();
+    $order->update(['mpesa_callback_token' => null]);
 
-    // A prompt with a token can't be answered on the old URL.
-    $this->postJson(route('mpesa.callback'), stkBody('ws_CO_1', $this->quote['total']))->assertOk();
-    expect($this->transaction->fresh()->Status)->toBe('pending');
+    $this->postJson('/api/mpesa/callback', stkBody('ws_CO_OLD', $this->quote['total']))->assertNotFound();
+    $this->postJson('/api/mpesa/callback', stkBody('ws_CO_1', $this->quote['total']))->assertNotFound();
+    $this->postJson('/api/mpesa/extras/callback', stkBody('ws_CO_X', 1500))->assertNotFound();
 
-    $this->travel(MpesaService::LEGACY_CALLBACK_MINUTES + 1)->minutes();
-    $this->postJson(route('mpesa.callback'), stkBody('ws_CO_OLD', $this->quote['total']))->assertOk();
-    expect($legacy->fresh()->Status)->toBe('pending');
-
-    $this->travelBack();
-    $legacy->forceFill(['created_at' => now()])->save();
-    $this->postJson(route('mpesa.callback'), stkBody('ws_CO_OLD', $this->quote['total']))->assertOk();
-    expect($legacy->fresh()->Status)->toBe('completed');
+    expect($old->fresh()->Status)->toBe('pending')
+        ->and($this->transaction->fresh()->Status)->toBe('pending')
+        ->and($order->fresh()->payment_status)->toBe('pending')
+        ->and($this->host->fresh()->subscribed('default'))->toBeFalse();
 });
 
 describe('extras orders', function () {
     it('changes nothing without the right token or CheckoutRequestID', function () {
         $order = extrasOrder();
 
-        $this->postJson(route('mpesa.extras.callback'), stkBody('ws_CO_X', 1500))->assertExactJson(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
-        $this->postJson(route('mpesa.extras.callback', str_repeat('c', 64)), stkBody('ws_CO_X', 1500))->assertOk();
+        $this->postJson(route('mpesa.extras.callback', str_repeat('c', 64)), stkBody('ws_CO_X', 1500))->assertExactJson(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
         $this->postJson(route('mpesa.extras.callback', $this->token), stkBody('ws_CO_OTHER', 1500))->assertOk();
 
         expect($order->fresh()->payment_status)->toBe('pending');
