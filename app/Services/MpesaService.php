@@ -26,14 +26,6 @@ class MpesaService
 
     public const TILL = 'CustomerBuyGoodsOnline';
 
-    /**
-     * Prompts sent before callback tokens existed have no token. Their
-     * callbacks are still taken on the old URL for this many minutes after the
-     * prompt (an STK prompt expires long before then); after that the old URL
-     * applies nothing.
-     */
-    public const LEGACY_CALLBACK_MINUTES = 10;
-
     protected string $baseUrl;
 
     /**
@@ -114,9 +106,9 @@ class MpesaService
      */
     public static function callbackUrl(string $route, string $token): string
     {
-        $base = $route === 'mpesa.callback' ? (config('services.mpesa.callback_url') ?: route($route)) : route($route);
+        $base = $route === 'mpesa.callback' ? config('services.mpesa.callback_url') : null;
 
-        return rtrim((string) $base, '/').'/'.$token;
+        return filled($base) ? rtrim((string) $base, '/').'/'.$token : route($route, ['token' => $token]);
     }
 
     /**

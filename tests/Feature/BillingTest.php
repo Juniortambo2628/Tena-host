@@ -94,7 +94,7 @@ class BillingTest extends TestCase
         $this->assertTrue($this->host->subscribed('default'));
         $this->assertSame('starter', $this->host->billing_plan);
         $this->assertSame('quarterly', $this->host->billing_cycle);
-        $this->assertTrue($this->host->subscription('default')->ends_at->isSameDay(now()->addMonths(3)));
+        $this->assertTrue($this->host->subscription('default')->ends_at->isSameDay(now()->addMonthsNoOverflow(3)));
     }
 
     public function test_underpayment_does_not_extend_the_plan(): void

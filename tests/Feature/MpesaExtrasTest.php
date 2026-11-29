@@ -170,7 +170,9 @@ class MpesaExtrasTest extends TestCase
             ->where('settings.shortcode', '4123456')
             ->where('settings.has_secret', true)
             ->missing('settings.consumer_secret')
-            ->where('configured', true));
+            ->where('configured', true)
+            ->where('callbacks.subscriptions', url('/api/mpesa/callback').'/{token}')
+            ->where('callbacks.extras', url('/api/mpesa/extras/callback').'/{token}'));
     }
 
     public function test_admin_sees_and_settles_host_payouts(): void

@@ -88,7 +88,7 @@ class ExtrasPaymentService
      *
      * @param  array<string, mixed>  $callback  Body.stkCallback
      */
-    public function handleCallback(array $callback, ?string $token = null): ?Order
+    public function handleCallback(array $callback, string $token): ?Order
     {
         $resultCode = isset($callback['ResultCode']) ? (int) $callback['ResultCode'] : null;
         $order = $this->findOrder($callback, $token);
@@ -147,30 +147,19 @@ class ExtrasPaymentService
      *
      * @param  array<string, mixed>  $callback
      */
-    protected function findOrder(array $callback, ?string $token): ?Order
+    protected function findOrder(array $callback, string $token): ?Order
     {
         $checkoutId = (string) ($callback['CheckoutRequestID'] ?? '');
         if ($checkoutId === '') {
             return null;
         }
 
-        $query = Order::with(['guest', 'amenity', 'property.host']);
+        $order = Order::with(['guest', 'amenity', 'property.host'])->where('mpesa_callback_token', $token)->first();
 
-        if ($token !== null) {
-            $order = $query->where('mpesa_callback_token', $token)->first();
-
-            return $order
-                && MpesaService::tokenMatches($order->mpesa_callback_token, $token)
-                && hash_equals((string) $order->mpesa_checkout_request_id, $checkoutId)
-                ? $order : null;
-        }
-
-        // The old token-less URL: only prompts sent before tokens existed, for a short while.
-        return $query->whereNull('mpesa_callback_token')
-            ->where('payment_status', 'pending')
-            ->where('mpesa_checkout_request_id', $checkoutId)
-            ->where('updated_at', '>=', now()->subMinutes(MpesaService::LEGACY_CALLBACK_MINUTES))
-            ->first();
+        return $order
+            && MpesaService::tokenMatches($order->mpesa_callback_token, $token)
+            && hash_equals((string) $order->mpesa_checkout_request_id, $checkoutId)
+            ? $order : null;
     }
 
     protected function notifyHost(Order $order): void
