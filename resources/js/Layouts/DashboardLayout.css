@@ -59,8 +59,9 @@
     @apply text-black/40 hover:text-black hover:bg-black/5;
 }
 
+/* Dark mode: brand yellow with black words (black on dark grey read poorly). */
 .dashboard-layout__nav-link--active {
-    @apply bg-black dark:bg-[#2b2e35] text-primary shadow-xl shadow-black/10;
+    @apply bg-black dark:bg-primary text-primary dark:text-[#1b1b1b] shadow-xl shadow-black/10 dark:shadow-primary/10;
 }
 
 .dashboard-layout__nav-icon {
@@ -72,7 +73,7 @@
 }
 
 .dashboard-layout__nav-icon--active {
-    @apply text-primary;
+    @apply text-primary dark:text-[#1b1b1b];
 }
 
 .dashboard-layout__nav-label {
@@ -80,7 +81,7 @@
 }
 
 .dashboard-layout__nav-indicator {
-    @apply ml-auto w-1.5 h-1.5 rounded-full bg-primary;
+    @apply ml-auto w-1.5 h-1.5 rounded-full bg-primary dark:bg-[#1b1b1b];
 }
 
 .dashboard-layout__user {

@@ -50,6 +50,7 @@
     .fine { color: var(--muted); font-size: 12px; margin: 16px 0 0; text-align: center; }
     p { line-height: 1.5; }
     .powered-by { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
-    .powered-by__logo { display: block; height: 18px; width: auto; }
+    /* Lift the logo 11% of its height so the wordmark (below the WiFi arcs) centres on the text. */
+    .powered-by__logo { display: block; height: 18px; width: auto; transform: translateY(-11%); }
     .powered-by__logo--on-dark { display: none; }
 </style>
