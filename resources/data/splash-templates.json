@@ -633,6 +633,33 @@
         },
         "optIn": "Yes, send me launches, invites and member offers"
       }
+    },
+    {
+      "id": "halo",
+      "name": "Halo Studio",
+      "for": "Launches, parties & anniversaries",
+      "group": "events",
+      "accent": "#E8A85C",
+      "description": "Midnight navy and warm amber under your event poster. Bold condensed headline, an Instagram follow card after sign-in.",
+      "connectedPage": true,
+      "look": {
+        "font": "condensed",
+        "theme": "dark",
+        "header": "#0B0F19",
+        "headerInk": "#FFFFFF",
+        "decor": "",
+        "page": "#0B0F19"
+      },
+      "defaults": {
+        "headline": "Join the celebration | Tonight at {name}",
+        "button": "Connect & celebrate",
+        "tiles": [],
+        "fields": {
+          "email": true,
+          "birthday": false
+        },
+        "optIn": "Yes, send me news, events and offers"
+      }
     }
   ],
   "accents": [

@@ -14,7 +14,7 @@ use App\Models\Property;
  */
 class SplashDesign
 {
-    public const TEMPLATES = ['bento', 'horizon', 'clover', 'monogram', 'brew', 'bistro', 'nocturne', 'bloom', 'fade', 'pulse', 'calm', 'corner', 'society'];
+    public const TEMPLATES = ['bento', 'horizon', 'clover', 'monogram', 'brew', 'bistro', 'nocturne', 'bloom', 'fade', 'pulse', 'calm', 'corner', 'society', 'halo'];
 
     /**
      * The first five templates. Designs saved before per-template defaults keep
@@ -41,6 +41,9 @@ class SplashDesign
 
     public const DEFAULT_ACCENT = '#FFD300';
 
+    /** An Instagram handle (@name or name) or its profile link. */
+    public const INSTAGRAM = '/^\s*(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?\s*$/';
+
     /**
      * Validation rules for branding_json, shared by the property form and the splash studio.
      *
@@ -51,7 +54,7 @@ class SplashDesign
         $templates = implode(',', array_merge(self::TEMPLATES, array_keys(self::LEGACY)));
 
         return [
-            'branding_json' => 'nullable|array:template,accent,heading,message,button,welcome_note,host_name,review_prompt,sections,house_rules,emergency,nearby,offers,stays,fields,opt_in,tiles',
+            'branding_json' => 'nullable|array:template,accent,heading,message,button,welcome_note,host_name,review_prompt,sections,house_rules,emergency,nearby,offers,stays,fields,opt_in,tiles,eyebrow,instagram',
             'branding_json.template' => 'required_with:branding_json|in:'.$templates,
             'branding_json.accent' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'branding_json.heading' => 'nullable|string|max:100',
@@ -92,6 +95,9 @@ class SplashDesign
             'branding_json.tiles.*.icon' => 'nullable|in:'.implode(',', self::TILE_ICONS),
             'branding_json.tiles.*.label' => 'nullable|string|max:30',
             'branding_json.tiles.*.url' => 'nullable|url:http,https|max:500',
+            // Halo Studio: the small line above the headline, and an Instagram account to follow after sign-in.
+            'branding_json.eyebrow' => 'nullable|string|max:40',
+            'branding_json.instagram' => ['nullable', 'string', 'max:80', 'regex:'.self::INSTAGRAM],
         ];
     }
 
@@ -102,6 +108,21 @@ class SplashDesign
     public static function hasPerks(string $template): bool
     {
         return (bool) (self::template($template)['perks'] ?? false);
+    }
+
+    /**
+     * Templates that keep guests on their own themed page after sign-in
+     * (Society's member perk, Halo Studio's Instagram card), even for businesses.
+     */
+    public static function hasOwnConnectedPage(string $template): bool
+    {
+        return self::hasPerks($template) || (bool) (self::template($template)['connectedPage'] ?? false);
+    }
+
+    /** The bare Instagram handle from "@name", "name" or a profile link; null when it isn't one. */
+    public static function instagramHandle(mixed $value): ?string
+    {
+        return is_string($value) && preg_match(self::INSTAGRAM, $value, $m) ? $m[1] : null;
     }
 
     /** groups, businessTypes, templates and accents from the shared JSON. */
@@ -160,6 +181,7 @@ class SplashDesign
         return array_filter([
             'heading' => $defaults['headline'],
             'opt_in' => $defaults['optIn'],
+            'button' => $defaults['button'] ?? null,
             'fields' => $defaults['fields'],
             'tiles' => $business || self::hasPerks($template) ? array_map(fn ($t) => $t + ['url' => null], $defaults['tiles']) : null,
             'sections' => $business ? array_fill_keys(self::RENTAL_SECTIONS, false) : null,
@@ -214,6 +236,11 @@ class SplashDesign
                 $branding[$key] = $value;
             }
         }
+        // A template's own button text (Halo Studio's) goes when the new one has none, unless edited.
+        $new = self::defaults($to, $business);
+        if (isset($old['button']) && ! isset($new['button']) && ($branding['button'] ?? null) === $old['button']) {
+            $branding['button'] = null;
+        }
 
         return $branding;
     }
@@ -241,6 +268,9 @@ class SplashDesign
         $branding['stays'] = array_map(fn ($row) => ['property_id' => empty($row['property_id']) ? null : (int) $row['property_id']] + $row, $branding['stays']);
         if (isset($branding['tiles'])) {
             $branding['tiles'] = array_slice($rows('tiles', 'label'), 0, 3);
+        }
+        if (array_key_exists('instagram', $branding)) {
+            $branding['instagram'] = self::instagramHandle($branding['instagram']);
         }
         if (isset($branding['fields'])) {
             $branding['fields'] = array_map(fn ($on) => filter_var($on, FILTER_VALIDATE_BOOLEAN), $branding['fields']);
@@ -312,7 +342,7 @@ class SplashDesign
             'look' => self::template($template)['look'] ?? [],
             'heading' => ($settings['heading'] ?? null) ?: (isset($defaults['heading']) ? str_replace('{name}', (string) $property?->name, $defaults['heading']) : null),
             'message' => $settings['message'] ?? 'Connect to the WiFi and stay in touch.',
-            'button' => $settings['button'] ?? 'Connect to WiFi',
+            'button' => ($settings['button'] ?? null) ?: ($defaults['button'] ?? 'Connect to WiFi'),
             'accent' => $accent,
             'ink' => self::readableInk($accent),
             'content' => $content,
@@ -322,6 +352,9 @@ class SplashDesign
             'tiles' => self::tiles($property, $settings['tiles'] ?? $defaults['tiles'] ?? [], $content, $business, self::hasPerks($template)),
             // Society: the first offer, shown as the guest's member perk once they're online.
             'perk' => self::hasPerks($template) ? ($content['offers'][0] ?? null) : null,
+            // Halo Studio: an optional line above the headline and the account to follow after sign-in.
+            'eyebrow' => ($settings['eyebrow'] ?? null) ?: null,
+            'instagram' => self::instagramHandle($settings['instagram'] ?? null),
         ];
     }
 

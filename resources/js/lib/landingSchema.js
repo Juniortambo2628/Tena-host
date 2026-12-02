@@ -78,10 +78,15 @@ export const SECTION_MEDIA_SCHEMA = {
     partners: {
         slots: [],
         // The slot keeps its old key so existing uploads stay attached to their rows.
-        // Two per client: the WiFi page (splash) design shown in the phone, and their logo beside the name.
+        // Per client: the WiFi page (splash) design shown in the phone, optionally the page after sign-in
+        // (a second phone beside it), and their logo beside the name.
         dynamic: (contentKeys) => featureSlots(contentKeys, 'partners', 'partner_{i}_logo', 'Partner {n}: WiFi page design')
             .map(slot => ({ ...slot, description: 'Their TenaFi WiFi (splash) page, tall like a phone screen (about 600 × 1200, status bar cropped off). It shows in the phone on the right.' }))
             .flatMap(slot => [slot, {
+                key: slot.key.replace(/_logo$/, '_after'),
+                label: slot.label.replace('WiFi page design', 'page after sign-in'),
+                description: 'Optional: the page guests see once they’re online, the same tall phone shape. It shows in a second phone beside the first.',
+            }, {
                 key: slot.key.replace(/_logo$/, '_mark'),
                 label: slot.label.replace('WiFi page design', 'logo'),
                 description: 'Their logo, shown on a white tile beside their name. Square or wide both work; a transparent background looks best.',
@@ -262,7 +267,7 @@ export function slotNotice(sectionKey, mediaKey, content = {}, media = {}, pageS
     }
 
     // Trusted by: the phone needs a tall WiFi page design; a logo belongs in the logo slot.
-    if (type === 'partners' && /^partner_\d+_logo$/.test(mediaKey)) {
+    if (type === 'partners' && /^partner_\d+_(logo|after)$/.test(mediaKey)) {
         const { width, height } = media?.[mediaKey] || {};
         if (width && height && height / width < 1.3) {
             return 'This isn’t a tall phone screen, so it won’t fill the phone. Upload their WiFi page design here, and put the logo in their logo slot.';
@@ -278,10 +283,10 @@ export function slotNotice(sectionKey, mediaKey, content = {}, media = {}, pageS
 
 /** A slot's name in the editor; Trusted by slots are named after their client. */
 export function slotTitle(sectionKey, mediaKey, label, content = {}) {
-    const partner = /^partner_(\d+)_(logo|mark)$/.exec(mediaKey);
+    const partner = /^partner_(\d+)_(logo|mark|after)$/.exec(mediaKey);
     if (String(sectionKey).split('__')[0] === 'partners' && partner) {
         const name = plain(content[`partners.${partner[1]}.name`]);
-        if (name) return partner[2] === 'mark' ? `${name}: logo` : `${name}: WiFi page design`;
+        if (name) return { mark: `${name}: logo`, after: `${name}: page after sign-in`, logo: `${name}: WiFi page design` }[partner[2]];
     }
     return label;
 }

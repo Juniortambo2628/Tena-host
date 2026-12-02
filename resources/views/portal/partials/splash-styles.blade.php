@@ -710,6 +710,115 @@
         .splash--society .sp-board { margin-top: 40px; }
     }
 
+    /* ======================= 14. HALO STUDIO =======================
+       Launches, parties and anniversaries: the event poster across the top,
+       fading into midnight navy; the logo beside a warm amber eyebrow; a bold
+       condensed headline whose second line (after "|") takes the accent; and
+       after sign-in, a rising sun behind a torii gate and an Instagram card. */
+    .splash--halo {
+        --canvas: var(--page, #0B0F19); --paper: transparent; --paper-2: #141A26;
+        --ink: #FFFFFF; --muted: rgba(226, 231, 240, .72); --field-bg: #141A26; --tile-icon: var(--accent);
+        --shadow: none; --r-field: 14px; --r-btn: 14px;
+        --display: "Anton", "Bebas Neue", "Oswald", "HelveticaNeue-CondensedBlack", "AvenirNextCondensed-Heavy", Impact, Haettenschweiler,
+            "Arial Narrow Bold", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif;
+    }
+    .splash--halo .sp-app {
+        display: block; height: auto; min-height: 100vh; overflow: visible;
+        max-width: 520px; margin: 0 auto; padding: 0 0 8px;
+    }
+    .splash--halo .sp-side { display: block; position: static; }
+    .splash--halo .sp-mark, .splash--halo .sp-brand, .splash--halo .sp-connect__head { display: none; }
+    /* The poster: full width, its foot melting into the page. */
+    .splash--halo .sp-photo {
+        position: relative; inset: auto; height: auto; min-height: 0; aspect-ratio: 1 / .84; margin: 0;
+    }
+    .splash--halo .sp-photo:not(.sp-photo--empty) { background-position: center top; background-size: cover; }
+    .splash--halo .sp-photo--empty {
+        aspect-ratio: 1 / .5; background-color: transparent;
+        background-image: radial-gradient(70% 90% at 50% 0%, var(--accent) 0%, transparent 70%);
+        opacity: .55;
+    }
+    .splash--halo .sp-photo::after, .splash--halo .sp-photo:not(.sp-photo--empty)::after {
+        content: ""; position: absolute; inset: 0; opacity: 1;
+        background: linear-gradient(to bottom, transparent 62%, var(--canvas) 99%);
+    }
+    .splash--halo .sp-hero {
+        position: static; min-height: 0; display: block; padding: 4px 24px 0; color: var(--ink); text-align: left; text-shadow: none;
+    }
+    .splash--halo .sp-eyebrow {
+        display: flex; align-items: center; gap: 12px; margin: 0 0 12px;
+        font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--accent); opacity: 1;
+    }
+    .sp-eyebrow__logo { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; background: #fff; }
+    .splash--halo .sp-title, .splash--halo .sp-title .sp-hl {
+        /* Bold for Roboto Condensed (Android); Impact and the iOS condensed faces are heavy already, so no faux bold. */
+        font-family: var(--display); font-weight: 700; font-synthesis: none; font-stretch: condensed; text-transform: uppercase;
+        letter-spacing: .005em; line-height: .98; font-size: clamp(38px, 11.6vw, 54px);
+    }
+    .splash--halo .sp-title { color: var(--ink); text-wrap: balance; }
+    .splash--halo .sp-title .sp-hl { color: var(--accent); }
+    .splash--halo .sp-lede { margin: 10px 0 0; font-size: 15px; color: var(--muted); opacity: 1; }
+    .splash--halo .sp-connect { margin: 26px 0 0; padding: 0 24px; background: none; border-radius: 0; overflow: visible; max-height: none; box-shadow: none; }
+    .splash--halo .sp-field { margin-bottom: 18px; }
+    .splash--halo .sp-field > span:first-child {
+        margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+    }
+    .splash--halo .sp-field em { text-transform: none; letter-spacing: 0; font-weight: 500; }
+    .splash--halo input[type=text], .splash--halo input[type=email], .splash--halo input[type=tel], .splash--halo select,
+    .splash--halo .sp-tel {
+        background: var(--field-bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+    }
+    .splash--halo input[type=text], .splash--halo input[type=email], .splash--halo input[type=tel] { padding-block: 15px; }
+    .splash--halo .sp-tel input[type=tel] { background: transparent; box-shadow: none; }
+    .splash--halo .sp-tel:focus-within, .splash--halo input:focus, .splash--halo select:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+    .splash--halo .sp-tel-prefix { color: var(--muted); font-weight: 500; }
+    .splash--halo .sp-check { font-size: 13px; color: var(--muted); }
+    .splash--halo .sp-check input { width: 22px; height: 22px; accent-color: var(--accent); }
+    .splash--halo .sp-check a { color: var(--accent); }
+    .splash--halo .sp-submit {
+        margin-top: 18px; padding: 18px 22px; font-size: 15px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+        background: var(--accent); color: var(--accent-ink);
+    }
+    .splash--halo .sp-powered { position: static; color: var(--muted); letter-spacing: .2em; text-transform: uppercase; padding: 32px 16px 26px; }
+    .splash--halo .powered-by__logo { height: 22px; }
+    .splash--halo .sp-sponsor { background: var(--paper-2); }
+    .splash--halo .sp-error { background: rgba(255, 90, 80, .14); }
+
+    /* After sign-in: the sun and gate, a check, and the Instagram card. */
+    .sp-page--connected.splash--halo .sp-photo, .sp-page--connected.splash--halo .sp-eyebrow__logo { display: none; }
+    .sp-page--connected.splash--halo .sp-hero { text-align: center; padding-top: 18px; }
+    .sp-page--connected.splash--halo .sp-eyebrow { justify-content: center; }
+    .sp-page--connected.splash--halo .sp-lede { margin-inline: auto; max-width: 36ch; }
+    .sp-halo-art { position: relative; width: min(360px, 100%); margin: 0 auto 22px; }
+    .sp-halo-art__svg { display: block; width: 100%; height: auto; }
+    .sp-halo-art__sun { fill: var(--accent); }
+    .splash--halo .sp-halo-art .sp-ring {
+        position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); margin: 0;
+        width: 64px; height: 64px; background: var(--canvas); color: var(--accent); border-width: 2px;
+    }
+    .sp-insta {
+        border: 1.5px solid var(--accent); border-radius: 22px; background: var(--paper-2); padding: 24px 20px; text-align: center;
+    }
+    .sp-insta__icon {
+        width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 14px; display: grid; place-items: center;
+        background: var(--canvas); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+    }
+    .sp-insta__kicker { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .sp-connect .sp-insta__handle {
+        margin: 6px 0 16px; font-family: var(--display); font-weight: 700; font-synthesis: none; font-stretch: condensed; text-transform: uppercase;
+        font-size: clamp(24px, 8vw, 40px); line-height: 1.05; letter-spacing: .005em; color: var(--ink); overflow-wrap: anywhere;
+    }
+    .splash--halo .sp-insta__follow { margin-top: 0; padding: 15px 14px; font-size: 13px; letter-spacing: .1em; }
+    .sp-insta__follow span { min-width: 0; overflow-wrap: anywhere; }
+    .sp-halo-review { margin: 18px auto 0; display: flex; width: max-content; max-width: 100%; color: var(--ink); }
+    .sp-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (min-width: 1024px) {
+        .splash--halo .sp-app { padding-top: 32px; }
+        .splash--halo .sp-photo { border-radius: 26px; overflow: hidden; }
+        .splash--halo.sp--solo .sp-connect { width: auto; justify-self: stretch; }
+        .splash--halo .sp-board { margin-top: 40px; padding: 0 24px; }
+    }
+
     /* Staff WiFi: the note under the staff sign-in. */
     .sp-staff-note { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 4px 0 14px; }
 

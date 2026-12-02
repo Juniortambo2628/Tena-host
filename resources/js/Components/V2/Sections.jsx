@@ -78,7 +78,9 @@ export const Html = ({ html, as: Tag = 'span', className }) => (
  * client's WiFi page in a phone on the right, laid out like "What you get".
  * On phones the clients are a row of logos to swipe, with the page under it.
  * Pictures come from the section's Media slots: partner_{i}_logo is the WiFi
- * page (splash) design, partner_{i}_mark the client's logo.
+ * page (splash) design, partner_{i}_after the page guests see once they're
+ * online (optional: shown as a second phone beside the first), and
+ * partner_{i}_mark the client's logo.
  */
 export function Partners({ section }) {
     const partners = extractItems(section, 'partners', ['name', 'url', 'type_area'])
@@ -88,6 +90,7 @@ export function Partners({ section }) {
             url: stripHtml(p.url),
             area: stripHtml(p.type_area),
             shot: getUpload(section, `partner_${i}_logo`),
+            after: getUpload(section, `partner_${i}_after`),
             logo: getUpload(section, `partner_${i}_mark`),
         }))
         .filter((p) => p.name);
@@ -148,16 +151,30 @@ export function Partners({ section }) {
                                 )}
                             </div>
                         </div>
-                        <div className="v2-trusted__phone">
-                            {active.shot ? (
-                                <MediaFrame key={active.i} media={{ src: active.shot, alt: `${active.name}’s TenaFi WiFi page`, phone: true }} variant="phone" />
-                            ) : (
-                                <div className="v2-trusted__empty">
-                                    <ClientLogo client={active} large />
-                                    <span>{active.name}’s WiFi page</span>
-                                </div>
-                            )}
-                        </div>
+                        {active.shot && active.after ? (
+                            // Both pages: sign-up, and what guests see once they're online.
+                            <div className="v2-trusted__phones">
+                                <figure className="v2-trusted__phone">
+                                    <MediaFrame key={`${active.i}-signup`} media={{ src: active.shot, alt: `${active.name}’s TenaFi WiFi sign-up page`, phone: true }} variant="phone" />
+                                    <figcaption>Sign-up</figcaption>
+                                </figure>
+                                <figure className="v2-trusted__phone">
+                                    <MediaFrame key={`${active.i}-after`} media={{ src: active.after, alt: `${active.name}’s page once a guest is online`, phone: true }} variant="phone" />
+                                    <figcaption>Once online</figcaption>
+                                </figure>
+                            </div>
+                        ) : (
+                            <div className="v2-trusted__phone">
+                                {active.shot ? (
+                                    <MediaFrame key={active.i} media={{ src: active.shot, alt: `${active.name}’s TenaFi WiFi page`, phone: true }} variant="phone" />
+                                ) : (
+                                    <div className="v2-trusted__empty">
+                                        <ClientLogo client={active} large />
+                                        <span>{active.name}’s WiFi page</span>
+                                    </div>
+                                )}
+                            </div>
+                        )}
                         {partners.length > 1 && (
                             <div className="v2-trusted__arrows">
                                 <button type="button" onClick={() => step(-1)} aria-label="Previous client"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>

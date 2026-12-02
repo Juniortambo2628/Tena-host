@@ -250,9 +250,9 @@ class WifiPortalController extends Controller
         }
 
         // Business customers land on the business's homepage (menu, offers),
-        // except on templates with member perks (Society), whose own connected
-        // page carries the perk and code.
-        $perks = SplashDesign::hasPerks($context['design']['template']);
+        // except on templates with their own connected page (Society's member
+        // perk and code, Halo Studio's Instagram card).
+        $perks = SplashDesign::hasOwnConnectedPage($context['design']['template']);
         if (SplashDesign::isBusiness($context['property']) && ! $perks) {
             return redirect()->route('venue.show', $context['property']);
         }

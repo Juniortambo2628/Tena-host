@@ -3,6 +3,8 @@
     $c = $design['content'];
     // Society shows its first offer as the member perk after sign-in, so no Offers tab.
     $society = $design['template'] === 'society';
+    // Halo Studio: the event poster on top, the logo beside the eyebrow, a two-tone headline.
+    $halo = $design['template'] === 'halo';
     $initial = mb_strtoupper(mb_substr($propertyName, 0, 1));
     $tabs = array_filter([
         'welcome' => ($c['welcome'] || $c['review']) ? 'Welcome' : null,
@@ -19,7 +21,13 @@
         'stays' => ['Stay with us again', 'More from '.$propertyName],
     ];
     // Highlight the property name inside the heading, the way the templates accent one phrase.
-    $highlight = function (string $text) use ($propertyName) {
+    $highlight = function (string $text) use ($propertyName, $halo) {
+        // Halo Studio: "Join the celebration | On December 5th" sets the part after the bar in the accent, on its own line.
+        if ($halo && str_contains($text, '|')) {
+            [$first, $rest] = array_map('trim', explode('|', $text, 2));
+
+            return e($first).($rest !== '' ? '<br><span class="sp-hl">'.e($rest).'</span>' : '');
+        }
         $safe = e($text);
         $name = e($propertyName);
 
@@ -30,7 +38,7 @@
     $look = $design['look'] ?? [];
     $band = ! in_array($design['template'], \App\Support\SplashDesign::ORIGINAL, true);
     $bodyClass = implode(' ', array_filter([
-        'sp', 'splash--'.$design['template'], $tabs ? '' : 'sp--solo',
+        'sp', 'splash--'.$design['template'], 'sp-page--'.($page ?? 'splash'), $tabs ? '' : 'sp--solo',
         $band ? 'sp--band sp--'.($look['theme'] ?? 'light').' sp-font--'.($look['font'] ?? 'sans') : '',
     ]));
     $bodyStyle = '--accent: '.$design['accent'].'; --accent-ink: '.$design['ink'].';'
@@ -81,7 +89,7 @@
 
             <header class="sp-hero">
                 @yield('hero_top')
-                <p class="sp-eyebrow">@yield('eyebrow', 'Guest WiFi'){{ !empty($params['ssid']) && ! $society ? ' · '.$params['ssid'] : '' }}</p>
+                <p class="sp-eyebrow">@if($halo && $logoUrl)<img class="sp-eyebrow__logo" src="{{ $logoUrl }}" alt="">@endif<span>@yield('eyebrow', 'Guest WiFi'){{ !empty($params['ssid']) && ! $society && ! $halo ? ' · '.$params['ssid'] : '' }}</span></p>
                 <h1 class="sp-title">{!! $highlight($heading) !!}</h1>
                 <p class="sp-lede">@yield('lede', $design['message'])</p>
             </header>
