@@ -20,6 +20,7 @@ const BAND_THUMBS = {
     pulse: () => <><i className="slash" /><i className="slash2" /><i className="w" style={{ left: '8%', top: '20%', width: '36%' }} /><i className="w" style={{ left: '8%', top: '37%', width: '26%' }} />{bars(8, 56, 36, 0, 1)}{pill(8, 72, 36)}</>,
     calm: () => <><i className="c1" /><i className="c2" /><i className="card" /><i className="plus" />{bars(37, 44, 26, 10, 2)}{pill(37, 68, 26)}</>,
     society: () => <><i className="nm" /><i className="rule" /><i className="ttl" />{[30, 45, 60].map(l => <i key={l} className="perk" style={{ left: `${l}%` }} />)}{bars(28, 62, 44, 9, 2, 'fld')}{pill(28, 82, 44)}</>,
+    halo: () => <><i className="poster" /><i className="eb" /><i className="w" style={{ left: '12%', top: '50%', width: '58%' }} /><i className="hl" />{bars(12, 68, 76, 9, 2, 'fld')}{pill(12, 86, 76)}</>,
     corner: () => <><i className="awn" /><i className="sc" /><i className="card" /><i className="tag" />{bars(26, 56, 26, 9, 2)}{pill(26, 78, 48)}</>,
 };
 

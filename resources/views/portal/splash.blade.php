@@ -8,12 +8,16 @@
     // An event running at this venue today (WifiPortalController): its question and sponsor.
     $event = $event ?? null;
     $sponsor = $event?->sponsor ?? [];
+    // Halo Studio words its fields like the event poster it sits under.
+    $halo = $design['template'] === 'halo';
 @endphp
 @extends('portal.layout')
 
 @section('title', $propertyName.' WiFi')
 @if($design['template'] === 'society' && $property)
     @section('eyebrow', $returningGuest ? 'Welcome back' : 'Welcome — you’re almost online')
+@elseif($halo && $property)
+    @section('eyebrow', $design['eyebrow'] ?: 'Welcome · '.$propertyName)
 @endif
 
 @section('lede')@if($returningGuest)Tap below to get back online at {{ $propertyName }}.@elseif($property){{ $design['message'] }}@else{{ !empty($params['ssid']) ? "You're connecting to ".$params['ssid'].'.' : '' }} Please ask your host to link this access point to the property.@endif @endsection
@@ -40,12 +44,12 @@
         @if($property && !$returningGuest)
             <label class="sp-field">
                 <span>First name</span>
-                <input type="text" name="first_name" value="{{ $old['first_name'] ?? '' }}" autocomplete="given-name" required @if($fieldError('first_name')) aria-invalid="true" @endif>
+                <input type="text" name="first_name" value="{{ $old['first_name'] ?? '' }}" autocomplete="given-name" @if($halo) placeholder="e.g. Wanjiru" @endif required @if($fieldError('first_name')) aria-invalid="true" @endif>
                 @if($fieldError('first_name'))<small class="sp-field-error">{{ $fieldError('first_name') }}</small>@endif
             </label>
 
             <label class="sp-field">
-                <span>WhatsApp number</span>
+                <span>{{ $halo ? 'Phone / WhatsApp' : 'WhatsApp number' }}</span>
                 <span class="sp-tel">
                     <span class="sp-tel-prefix">+254</span>
                     <input type="tel" name="phone" value="{{ $oldPhone }}" inputmode="tel" autocomplete="tel-national" placeholder="7XX XXX XXX" required @if($fieldError('phone')) aria-invalid="true" @endif>
@@ -55,8 +59,8 @@
 
             @if($design['fields']['email'])
                 <label class="sp-field">
-                    <span>Email address <em>(optional)</em></span>
-                    <input type="email" name="email" value="{{ $old['email'] ?? '' }}" autocomplete="email" @if($fieldError('email')) aria-invalid="true" @endif>
+                    <span>{{ $halo ? 'Email' : 'Email address' }} <em>(optional)</em></span>
+                    <input type="email" name="email" value="{{ $old['email'] ?? '' }}" autocomplete="email" @if($halo) placeholder="you@email.com" @endif @if($fieldError('email')) aria-invalid="true" @endif>
                     @if($fieldError('email'))<small class="sp-field-error">{{ $fieldError('email') }}</small>@endif
                 </label>
             @endif

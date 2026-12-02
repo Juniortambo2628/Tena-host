@@ -44,3 +44,37 @@ it('sends the v2 homepage each client’s WiFi page design and logo', function (
             && $s['media']['partner_0_logo'] === '/storage/splash-0.jpg'
             && $s['media']['partner_0_mark'] === '/storage/logo-0.png'));
 });
+
+it('shows Halo Studio’s sign-up page and its page once online on the v2 Trusted by', function () {
+    // Halo Studios is the first client; before: an older screenshot of theirs and their logo.
+    $v2 = trustedSection('v2');
+    expect($v2->contents()->where('content_key', 'partners.0.name')->value('value'))->toBe('Halo Studios');
+    LandingMedia::where('section_id', $v2->id)->where('media_key', 'partner_0_after')->delete();
+    LandingMedia::updateOrCreate(['section_id' => $v2->id, 'media_key' => 'partner_0_logo'], ['original_path' => '/storage/old-halo-page.png', 'mime_type' => 'image/png', 'file_size' => 1]);
+    LandingMedia::updateOrCreate(['section_id' => $v2->id, 'media_key' => 'partner_0_mark'], ['original_path' => '/storage/halo-logo.png', 'mime_type' => 'image/png', 'file_size' => 1]);
+
+    (require database_path('migrations/2026_12_02_000001_trusted_by_halo_studio_pages.php'))->up();
+    Setting::setValue('v2_live', '1');
+
+    $this->get('/')->assertOk()->assertInertia(fn ($page) => $page
+        ->where('sections', fn ($sections) => ($s = collect($sections)->firstWhere('section_key', 'partners'))
+            && $s['media']['partner_0_logo'] === '/legacy/assets/v2/photos/trusted-halo-studio-signup.webp'
+            && $s['media']['partner_0_after'] === '/legacy/assets/v2/photos/trusted-halo-studio-online.webp'
+            && $s['media']['partner_0_mark'] === '/storage/halo-logo.png'));
+    expect(public_path('legacy/assets/v2/photos/trusted-halo-studio-signup.webp'))->toBeFile()
+        ->and(public_path('legacy/assets/v2/photos/trusted-halo-studio-online.webp'))->toBeFile();
+});
+
+it('adds Halo Studio to the v2 Trusted by when it isn’t listed yet', function () {
+    $v2 = trustedSection('v2');
+    $v2->contents()->where('content_key', 'like', 'partners.%.name')->where('value', 'like', '%halo%')->update(['value' => 'Someone else']);
+    $rows = $v2->contents()->where('content_key', 'like', 'partners.%.name')->count();
+
+    (require database_path('migrations/2026_12_02_000001_trusted_by_halo_studio_pages.php'))->up();
+
+    $i = $v2->contents()->where('content_key', 'like', 'partners.%.name')->where('value', 'Halo Studio')->value('content_key');
+    expect($v2->contents()->where('content_key', 'like', 'partners.%.name')->count())->toBe($rows + 1)
+        ->and($i)->not->toBeNull();
+    $n = explode('.', $i)[1];
+    expect(LandingMedia::where('section_id', $v2->id)->where('media_key', "partner_{$n}_after")->exists())->toBeTrue();
+});

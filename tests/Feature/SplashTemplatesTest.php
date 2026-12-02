@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 /**
- * The 12 splash templates, business types and per-template defaults
+ * The splash templates, business types and per-template defaults
  * (resources/data/splash-templates.json).
  */
 class SplashTemplatesTest extends TestCase
@@ -236,6 +236,91 @@ class SplashTemplatesTest extends TestCase
             ->assertSee('splash--society', false)
             ->assertSee('Welcome to the Sip Society')->assertSee('SIPSOCIETY10');
         $this->assertSame(1, $property->guests()->count());
+    }
+
+    public function test_halo_studio_puts_the_logo_beside_the_eyebrow_and_splits_the_headline(): void
+    {
+        $this->property([
+            'template' => 'halo', 'heading' => 'Join the celebration | On December 5th',
+            'eyebrow' => 'Welcome · Halo turns 1', 'message' => 'Connect to free Wi-Fi and celebrate with us.',
+        ], ['logo_path' => 'logos/halo.png']);
+
+        $this->get('/portal?ap=11:22:33:44:55:66&id=aa:bb:cc:dd:ee:ff&ssid=Halo%20WiFi')->assertOk()
+            ->assertSee('splash--halo', false)
+            ->assertSee('class="sp-eyebrow__logo"', false)
+            ->assertSee('Welcome · Halo turns 1')->assertDontSee('· Halo WiFi')
+            ->assertSee('Join the celebration<br><span class="sp-hl">On December 5th</span>', false)
+            ->assertSee('Phone / WhatsApp')->assertSee('placeholder="e.g. Wanjiru"', false)
+            ->assertSee('Connect &amp; celebrate', false);
+    }
+
+    public function test_halo_studio_eyebrow_falls_back_to_the_venue_name(): void
+    {
+        $this->property(['template' => 'halo']);
+
+        $this->splash()->assertOk()
+            ->assertSee('Welcome · Kahawa House')
+            ->assertSee('Join the celebration<br><span class="sp-hl">Tonight at Kahawa House</span>', false);
+    }
+
+    public function test_halo_studio_connected_page_thanks_the_guest_and_shows_the_instagram_card(): void
+    {
+        $property = $this->property();
+        $preview = fn (array $branding) => $this->actingAs($property->host)
+            ->post(route('host.properties.splash-preview', $property), ['branding_json' => ['template' => 'halo'] + $branding, 'page' => 'connected']);
+
+        $preview(['instagram' => '@thehalostudio_'])->assertOk()
+            ->assertSee('sp-halo-art', false)
+            ->assertSee('Thank you for celebrating with us')
+            ->assertSee('Follow us on Instagram')->assertSee('@thehalostudio_')
+            ->assertSee('href="https://www.instagram.com/thehalostudio_/"', false);
+
+        $preview([])->assertOk()
+            ->assertSee('Thank you for celebrating with us')
+            ->assertDontSee('Follow us on Instagram');
+    }
+
+    public function test_halo_studio_instagram_accepts_a_handle_or_profile_link_and_saves_the_handle(): void
+    {
+        $property = $this->property(['template' => 'halo']);
+        $save = fn (string $instagram) => $this->actingAs($property->host)->post(route('host.properties.splash.update', $property), ['branding_json' => [
+            'template' => 'halo', 'instagram' => $instagram,
+        ]]);
+
+        $save('not a handle!')->assertSessionHasErrors('branding_json.instagram');
+        $save('https://www.instagram.com/thehalostudio_/')->assertSessionHasNoErrors();
+        $this->assertSame('thehalostudio_', $property->fresh()->branding_json['instagram']);
+        $save('@thehalostudio_')->assertSessionHasNoErrors();
+        $this->assertSame('thehalostudio_', $property->fresh()->branding_json['instagram']);
+    }
+
+    public function test_a_business_on_halo_studio_stays_on_its_thank_you_page_after_sign_in(): void
+    {
+        $property = $this->property(['template' => 'halo', 'instagram' => 'thehalostudio_'], ['business_type' => 'bar'], 'business');
+        $this->mock(UnifiService::class, function ($mock) {
+            $mock->shouldReceive('authorizeGuest')->once()->andReturnTrue();
+            $mock->shouldReceive('normalizeMac')->andReturnUsing(fn ($m) => strtolower($m));
+        });
+
+        $this->post('/portal/connect', [
+            'id' => 'aa:bb:cc:dd:ee:ff', 'ap' => '11:22:33:44:55:66', 'url' => 'http://neverssl.com',
+            'first_name' => 'Wanjiru', 'phone' => '0712345678', 'consent' => '1',
+        ])->assertOk()
+            ->assertSee('splash--halo', false)
+            ->assertSee('Thank you for celebrating with us')->assertSee('@thehalostudio_');
+        $this->assertSame(1, $property->guests()->count());
+    }
+
+    public function test_switching_away_from_halo_studio_drops_its_untouched_button_text(): void
+    {
+        $saved = SplashDesign::withDefaults(['template' => 'halo'], false);
+        $this->assertSame('Connect & celebrate', $saved['button']);
+
+        $switched = SplashDesign::switchTemplate($saved, array_replace($saved, ['template' => 'bento']), false);
+        $this->assertNull($switched['button']);
+
+        $edited = SplashDesign::switchTemplate($saved, array_replace($saved, ['template' => 'bento', 'button' => 'Get online']), false);
+        $this->assertSame('Get online', $edited['button']);
     }
 
     public function test_powered_by_line_shows_the_logo(): void

@@ -123,6 +123,20 @@
     max-width: 15rem;
 }
 
+.v2-trusted__phone figcaption {
+    @apply mt-3 text-center text-xs font-bold uppercase tracking-[0.18em] text-white/70;
+}
+
+/* Two pages side by side: sign-up, and the page once online. */
+.v2-trusted__phones {
+    @apply grid w-full grid-cols-2 gap-3 sm:gap-5;
+    max-width: 30rem;
+}
+
+.v2-trusted__phones .v2-trusted__phone {
+    @apply row-auto m-0 max-w-none;
+}
+
 .v2-trusted__empty {
     @apply mx-auto flex aspect-[9/19] w-full flex-col items-center justify-center gap-3 rounded-[2.4rem] border-[7px] border-ink bg-white p-6 text-center text-sm text-muted;
 }
@@ -154,10 +168,36 @@
     .v2-trusted__arrows {
         @apply self-end;
     }
+
+    /* Two phones: the client's card on top, the phones under it, side by side. */
+    .v2-trusted__panel:has(.v2-trusted__phones) {
+        @apply flex flex-col;
+    }
+
+    .v2-trusted__panel:has(.v2-trusted__phones) .v2-trusted__card {
+        @apply max-w-none self-stretch;
+    }
+
+    .v2-trusted__panel:has(.v2-trusted__phones) .v2-trusted__arrows {
+        @apply self-center;
+    }
+
+    .v2-trusted__phones {
+        @apply gap-10;
+        max-width: 32rem;
+    }
+
+    .v2-trusted__phones .v2-trusted__phone:first-child {
+        transform: rotate(-3deg) translateY(10px);
+    }
+
+    .v2-trusted__phones .v2-trusted__phone:last-child {
+        transform: rotate(3deg);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .v2-trusted__phone { transform: none; }
+    .v2-trusted__phone, .v2-trusted__phones .v2-trusted__phone:first-child, .v2-trusted__phones .v2-trusted__phone:last-child { transform: none; }
 }
 
 /* The Trusted by title: the kit's heading, a size down so the client list sits beside it. */

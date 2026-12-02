@@ -80,6 +80,7 @@ function initialBranding(saved = {}, business = false) {
         tiles: showsTiles(template, business) ? (saved.tiles || defaults.tiles || []).map(t => ({ icon: 'star', label: '', url: '', ...t, url: t.url || '' })) : [],
         accent: saved.accent || BRAND_COLORS.primary,
         heading: saved.heading || '', message: saved.message || '', button: saved.button || '',
+        eyebrow: saved.eyebrow || '', instagram: saved.instagram || '',
         welcome_note: saved.welcome_note || '', host_name: saved.host_name || '', review_prompt: saved.review_prompt || '',
         sections,
         house_rules: saved.house_rules || [],
@@ -362,15 +363,27 @@ export default function SplashStudio({ property, otherProperties = [], hostPhone
         welcome: (
             <>
                 <SectionHead title="Welcome" description="The headline and the note guests read first." />
-                <Field label="Headline" hint={`Leave empty for “${headlineFallback}”. Your ${isBusiness ? 'business' : 'property'} name is highlighted automatically.`} error={err('heading')} count={<em>{b.heading.length}/100</em>}>
+                <Field label="Headline" hint={b.template === 'halo'
+                    ? `Leave empty for “${headlineFallback}”. Put a | where the second line starts: it shows in your accent colour (“Join the celebration | On December 5th”).`
+                    : `Leave empty for “${headlineFallback}”. Your ${isBusiness ? 'business' : 'property'} name is highlighted automatically.`} error={err('heading')} count={<em>{b.heading.length}/100</em>}>
                     <input type="text" maxLength={100} value={b.heading} placeholder={headlineFallback} onChange={e => set('heading', e.target.value)} />
                 </Field>
                 <Field label="Short intro" error={err('message')} count={<em>{b.message.length}/240</em>}>
                     <textarea rows={2} maxLength={240} value={b.message} placeholder="Connect to the WiFi and stay in touch." onChange={e => set('message', e.target.value)} />
                 </Field>
                 <Field label="Connect button" error={err('button')}>
-                    <input type="text" maxLength={40} value={b.button} placeholder="Connect to WiFi" onChange={e => set('button', e.target.value)} />
+                    <input type="text" maxLength={40} value={b.button} placeholder={templateDefaults(b.template, isBusiness).button || 'Connect to WiFi'} onChange={e => set('button', e.target.value)} />
                 </Field>
+                {b.template === 'halo' && (
+                    <>
+                        <Field label="Line above the headline" hint={`Optional. Shown beside your logo; without it: “Welcome · ${property.name}”.`} error={err('eyebrow')}>
+                            <input type="text" maxLength={40} value={b.eyebrow} placeholder={`Welcome · ${property.name}`} onChange={e => set('eyebrow', e.target.value)} />
+                        </Field>
+                        <Field label="Instagram" hint="Optional. Guests see a Follow button for this account once they’re online." error={err('instagram')}>
+                            <input type="text" maxLength={80} value={b.instagram} placeholder="@yourhandle" autoCapitalize="none" autoCorrect="off" spellCheck={false} onChange={e => set('instagram', e.target.value)} />
+                        </Field>
+                    </>
+                )}
                 {showsTiles(b.template, isBusiness) && (
                     <>
                         <div className="studio-subhead"><h3>{hasPerks(b.template) ? 'Member perks' : 'Quick links'}</h3></div>

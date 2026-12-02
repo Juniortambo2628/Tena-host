@@ -52,6 +52,7 @@ export function templateDefaults(key, business) {
         heading: d.headline,
         opt_in: d.optIn,
         fields: { ...d.fields },
+        ...(d.button ? { button: d.button } : {}),
         ...(showsTiles(key, business) ? { tiles: d.tiles.map(t => ({ ...t, url: '' })) } : {}),
     };
 }
@@ -72,6 +73,8 @@ export function applyTemplate(design, key, { business = false, keepAccent = fals
             || (field === 'tiles' ? sameTiles(current, from.tiles) : JSON.stringify(current) === JSON.stringify(from[field]));
         if (untouched) next[field] = field === 'tiles' ? value.map((t, i) => ({ ...t, url: current?.[i]?.url || '' })) : value;
     }
+    // A template's own button text (Halo Studio's) goes when switching to one without it, unless edited.
+    if (from.button && !to.button && design.button === from.button) next.button = '';
     if (!keepAccent) next.accent = findTemplate(key)?.accent || next.accent;
     if (nameAndPhoneOnly.includes(key)) next.fields = { email: false, birthday: false };
     return next;

@@ -6,12 +6,44 @@
         $club = preg_replace('/^The /', 'the ', $club);
         $title = stripos($club, 'welcome') === 0 ? $club : 'Welcome to '.$club;
     }
+    // Halo Studio thanks the guest for coming and points them to Instagram.
+    $halo = $design['template'] === 'halo' && empty($staffConnected);
+    if ($halo) {
+        $title = 'Thank you for celebrating with us';
+    }
     $page = 'connected';
 @endphp
 @extends('portal.layout')
 
 @section('title', $propertyName.': connected')
-@if($design['template'] === 'society' && empty($staffConnected))
+@if($halo)
+    {{-- Halo Studio: a rising sun behind a torii gate, cherry blossoms, then the Instagram card. --}}
+    @section('hero_top')
+        <div class="sp-halo-art" aria-hidden="true">
+            @include('portal.partials.halo-art')
+            <span class="sp-ring">@include('portal.partials.icon', ['name' => 'check', 'size' => 30, 'stroke' => 2])</span>
+        </div>
+    @endsection
+    @section('eyebrow', 'You’re online · ありがとう')
+    @section('lede')You’re connected. Enjoy the Wi-Fi and keep up with everything happening at {{ $propertyName }}.@endsection
+
+    @section('connect')
+        @if($design['instagram'])
+            @php($instagramUrl = 'https://www.instagram.com/'.$design['instagram'].'/')
+            <div class="sp-insta">
+                <span class="sp-insta__icon">@include('portal.partials.icon', ['name' => 'instagram', 'size' => 26])</span>
+                <p class="sp-insta__kicker">Follow us on Instagram</p>
+                <h2 class="sp-insta__handle" id="sp-connect-title">{{ '@'.$design['instagram'] }}</h2>
+                <a class="sp-submit sp-insta__follow" href="{{ $instagramUrl }}" target="_blank" rel="noopener">@include('portal.partials.icon', ['name' => 'instagram', 'size' => 18])<span>Follow {{ '@'.$design['instagram'] }}</span></a>
+            </div>
+        @else
+            <h2 class="sp-visually-hidden" id="sp-connect-title">You’re connected</h2>
+        @endif
+        @if($design['content']['review'])
+            <a class="sp-pill sp-pill--ghost sp-halo-review" href="{{ $design['content']['review']['url'] }}" target="_blank" rel="noopener">@include('portal.partials.icon', ['name' => 'star', 'size' => 16]) Review {{ $propertyName }} on Google</a>
+        @endif
+    @endsection
+@elseif($design['template'] === 'society' && empty($staffConnected))
     {{-- Society: a gold ring, the member perk (the first offer) and a calm sign-off. --}}
     @section('hero_top')
         <span class="sp-ring" aria-hidden="true">@include('portal.partials.icon', ['name' => 'check', 'size' => 34, 'stroke' => 2])</span>
