@@ -841,7 +841,9 @@
 
     /* "Powered by" logo: light-text version wherever the line sits on a dark background. */
     .powered-by { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
-    .powered-by__logo { display: block; height: 18px; width: auto; }
+    /* The wordmark sits in the lower part of the logo file (the WiFi arcs rise above it),
+       so lift the picture 11% of its height to centre the word on the text. */
+    .powered-by__logo { display: block; height: 18px; width: auto; transform: translateY(-11%); }
     .powered-by__logo--on-dark { display: none; }
     .sp--dark .powered-by__logo--on-dark, .splash--nocturne .powered-by__logo--on-dark { display: block; }
     .sp--dark .powered-by__logo--on-light, .splash--nocturne .powered-by__logo--on-light { display: none; }
