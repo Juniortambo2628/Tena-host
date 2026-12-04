@@ -19,6 +19,8 @@
         {{-- Only public pages (PublicPageController sets seo.index) are indexed; sign-in, dashboards and portals stay out of search. --}}
         <meta name="robots" content="{{ empty($seo['index']) ? 'noindex, nofollow' : 'index, follow' }}">
         <meta name="theme-color" content="#FFD300">
+        {{-- The pages are light by design: browsers that darken light pages themselves (Safari's Adaptive Dark Mode, Chrome's Auto Dark Mode) leave them as they are. From okjt.config.js (`npx okjt-theme --head`); the dashboard's .dark mode overrides it in CSS. --}}
+        <meta name="color-scheme" content="only light">
         {{-- Dashboard dark mode (useTheme.js): set before the first paint so the page doesn't flash light. --}}
         <script>
             (function () {

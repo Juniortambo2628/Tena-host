@@ -41,3 +41,7 @@
 :root {
   --okjt-min-text: 12px;
 }
+
+:root {
+  color-scheme: only light;
+}

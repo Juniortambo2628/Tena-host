@@ -18,6 +18,11 @@ export default {
         // TenaFi's rule: no text smaller than 12px. The kit's small labels
         // (11px on the public pages) draw at this size instead.
         type: { minText: '12px' },
+        // The pages are light by design. 'only light' tells browsers that
+        // darken light pages on their own (Safari's Adaptive Dark Mode in
+        // iOS 27, Chrome's Auto Dark Mode) to show these colours as they are.
+        // The dashboard's own dark mode (.dark in theme.css) still applies.
+        colorScheme: 'only light',
         colors: {
             ink: '#1B1B1B',
             inkDeep: '#0E0E0E',
