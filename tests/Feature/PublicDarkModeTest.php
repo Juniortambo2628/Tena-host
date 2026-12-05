@@ -7,6 +7,11 @@ use App\Models\User;
 // on in Admin -> Settings, admins can always try it. While it's off the v2
 // pages get no toggle (darkMode false) and no head script, so they're light.
 
+// TestCase serves the previous design by default; these are about the v2 pages.
+beforeEach(function () {
+    Setting::setValue('v2_live', '1', 'general', 'boolean');
+});
+
 it('keeps the dark mode off for visitors until it is switched on', function () {
     $this->get('/hosts')
         ->assertOk()
