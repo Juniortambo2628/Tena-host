@@ -29,7 +29,7 @@ export default function V2Pricing({ sections = [], planSections = {}, seo = {} }
             <SiteLayout cta={false}>
                 <Plans planSections={planSections} site={site} />
                 {devicesSection && <Devices section={devicesSection} devices={devices} />}
-                {devicesSection && <InstallSteps section={devicesSection} className="bg-white" />}
+                {devicesSection && <InstallSteps section={devicesSection} className="bg-surface" />}
                 {pay && <GoodToKnow section={pay} />}
                 {faq && <Faq section={faq} id="faq" />}
             </SiteLayout>
@@ -69,7 +69,7 @@ function Plans({ planSections, site }) {
     );
 }
 
-const PICTURE = { light: 'bg-paper-warm', yellow: 'bg-accent-soft', dark: 'bg-ink' };
+const PICTURE = { light: 'bg-paper-warm', yellow: 'bg-accent-soft', dark: 'bg-panel' };
 
 function Devices({ section, devices }) {
     const combos = extractItems(section, 'combos', ['label', 'value']).filter((c) => stripHtml(c.label));
@@ -77,7 +77,7 @@ function Devices({ section, devices }) {
     const upfront = text(section, 'upfront_label', 'Pay once');
 
     return (
-        <section id={text(section, 'anchor', 'devices')} className={`${SECTION_OFFSET} bg-white py-20`}>
+        <section id={text(section, 'anchor', 'devices')} className={`${SECTION_OFFSET} bg-surface py-20`}>
             <Container>
                 <SectionHeading align="left" eyebrow={text(section, 'badge')} title={text(section, 'title')} text={text(section, 'subtitle')} />
 

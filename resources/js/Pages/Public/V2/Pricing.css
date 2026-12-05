@@ -14,7 +14,7 @@
 .pricing-chip--light,
 .pricing-chip--yellow { @apply bg-accent-soft text-ink; }
 .pricing-chip--soft { @apply bg-positive/10 text-positive; }
-.pricing-chip--dark { @apply bg-ink text-accent-soft; }
+.pricing-chip--dark { @apply bg-panel text-accent-soft; }
 
 /* Device cards */
 .pricing-devices {
@@ -23,7 +23,7 @@
 }
 
 .pricing-device {
-    @apply flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white;
+    @apply flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface;
 }
 
 .pricing-device__picture {
@@ -78,7 +78,7 @@
 
 /* "Bigger space? Add more devices." */
 .pricing-more {
-    @apply grid gap-6 rounded-[1.75rem] bg-ink p-6 text-white md:grid-cols-2 md:items-center md:p-8;
+    @apply grid gap-6 rounded-[1.75rem] bg-panel p-6 text-white md:grid-cols-2 md:items-center md:p-8;
 }
 
 .pricing-more__intro h3 {
@@ -114,7 +114,7 @@
 }
 
 .pricing-perks li { @apply bg-accent-soft/25; }
-.pricing-notes li { @apply border border-line bg-white; }
+.pricing-notes li { @apply border border-line bg-surface; }
 
 .pricing-perks b,
 .pricing-notes b {
@@ -136,11 +136,11 @@
 }
 
 .pricing-option {
-    @apply flex flex-col gap-3 rounded-[1.75rem] border border-line bg-white p-6 md:p-8;
+    @apply flex flex-col gap-3 rounded-[1.75rem] border border-line bg-surface p-6 md:p-8;
 }
 
 .pricing-option--dark {
-    @apply border-ink bg-ink text-white;
+    @apply border-panel bg-panel text-white;
 }
 
 .pricing-option h3 {
@@ -170,7 +170,7 @@
 
 /* The monthly price table: scrolls inside itself on phones. */
 .pricing-table {
-    @apply overflow-x-auto rounded-[1.25rem] border border-line bg-white;
+    @apply overflow-x-auto rounded-[1.25rem] border border-line bg-surface;
 }
 
 .pricing-table table {
@@ -198,7 +198,7 @@
 }
 
 .pricing-table thead th {
-    @apply bg-ink font-semibold text-white;
+    @apply bg-panel font-semibold text-white;
 }
 
 .pricing-table thead th:not(:first-child) {
@@ -229,7 +229,7 @@
 }
 
 .pricing-example > div {
-    @apply flex flex-col gap-1 rounded-2xl border border-line bg-white p-5;
+    @apply flex flex-col gap-1 rounded-2xl border border-line bg-surface p-5;
 }
 
 .pricing-example__intro b {
@@ -259,7 +259,7 @@
 
 /* Call to action */
 .pricing-cta {
-    @apply flex flex-col gap-5 rounded-[1.75rem] bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8;
+    @apply flex flex-col gap-5 rounded-[1.75rem] bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8;
 }
 
 .pricing-cta p {
@@ -276,7 +276,7 @@
 }
 
 .pricing-plans__switch {
-    @apply absolute left-1/2 top-6 z-10 flex -translate-x-1/2 gap-1 rounded-full border border-line bg-white p-1;
+    @apply absolute left-1/2 top-6 z-10 flex -translate-x-1/2 gap-1 rounded-full border border-line bg-surface p-1;
 }
 
 .pricing-plans__switch button {
@@ -284,5 +284,5 @@
 }
 
 .pricing-plans__switch button[aria-pressed="true"] {
-    @apply bg-ink text-white;
+    @apply bg-fill text-on-ink;
 }

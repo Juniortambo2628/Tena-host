@@ -45,12 +45,12 @@
 }
 
 .v2-trusted__tab {
-    @apply flex shrink-0 items-center gap-3 rounded-full bg-white/70 py-2 pl-2 pr-4 text-left transition-colors;
+    @apply flex shrink-0 items-center gap-3 rounded-full bg-surface/70 py-2 pl-2 pr-4 text-left transition-colors;
     scroll-snap-align: start;
 }
 
 .v2-trusted__tab--active {
-    @apply bg-ink text-white;
+    @apply bg-fill text-on-ink;
 }
 
 .v2-trusted__name {
@@ -111,11 +111,11 @@
 /* The right-hand panel: a dark card with the phone, the client's name on glass. */
 .v2-trusted__panel {
     @apply relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-[2rem] p-5 sm:p-8;
-    background: linear-gradient(160deg, var(--color-ink) 0%, var(--color-ink-deep) 100%);
+    background: linear-gradient(160deg, var(--color-panel) 0%, var(--color-ink-deep) 100%);
 }
 
 .v2-trusted__card {
-    @apply flex w-full items-center gap-4 rounded-3xl border border-white/50 bg-white/85 p-5 shadow-xl backdrop-blur-xl;
+    @apply flex w-full items-center gap-4 rounded-3xl border border-white/50 bg-surface/85 p-5 shadow-xl backdrop-blur-xl;
 }
 
 .v2-trusted__phone {
@@ -138,7 +138,7 @@
 }
 
 .v2-trusted__empty {
-    @apply mx-auto flex aspect-[9/19] w-full flex-col items-center justify-center gap-3 rounded-[2.4rem] border-[7px] border-ink bg-white p-6 text-center text-sm text-muted;
+    @apply mx-auto flex aspect-[9/19] w-full flex-col items-center justify-center gap-3 rounded-[2.4rem] border-[7px] border-ink bg-surface p-6 text-center text-sm text-muted;
 }
 
 .v2-trusted__arrows {
@@ -221,4 +221,29 @@
 .v2-hero h1,
 .v2-hero h1 + div {
     text-shadow: 0 2px 18px color-mix(in srgb, var(--color-ink-deep) 55%, transparent);
+}
+
+/* Dark mode (Admin -> Settings): the offer's steps, the device picker and the
+   price example come from the previous design (PlanOffer.css), in its own
+   white and near-black; on the v2 pages they follow the theme instead. */
+:root[data-theme="dark"] .v2-site :is(.pricing-steps__step, .pricing-picker__chips button, .pay-device) {
+    border-color: var(--color-line);
+    background: var(--color-surface);
+}
+
+:root[data-theme="dark"] .v2-site .pricing-picker__chips button[aria-checked="true"] {
+    background: var(--color-fill);
+    color: var(--color-on-ink);
+}
+
+:root[data-theme="dark"] .v2-site :is(.pricing-steps__title, .pricing-steps__headline, .pricing-offer-note, .pay-devices__title, .pay-device__name, .pay-device__price, .pay-example) {
+    color: var(--color-ink);
+}
+
+/* Dark mode: the sign-up form on the audience pages is the previous design's
+   (light, in its own colours), so its section stays light; only the grey the
+   dark mode changes is put back. */
+:root[data-theme="dark"] .v2-site .v2-signup {
+    color-scheme: only light;
+    --color-muted: #5B6170;
 }

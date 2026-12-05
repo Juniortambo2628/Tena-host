@@ -95,8 +95,8 @@ function Hero({ section: hero, site, joinHref }) {
                 title={<Html html={title} className="v2-hero-title" />}
                 text={<Html html={getContent(hero, 'subtitle', '')} />}
                 after={(
-                    <div className="grid gap-4 rounded-[2rem] bg-white/85 p-4 shadow-[0_40px_90px_-40px_color-mix(in_srgb,var(--color-ink)_60%,transparent)] backdrop-blur-xl sm:p-6 lg:grid-cols-5">
-                        <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-white to-tint p-6 sm:p-8 lg:col-span-3">
+                    <div className="grid gap-4 rounded-[2rem] bg-surface/85 p-4 shadow-[0_40px_90px_-40px_color-mix(in_srgb,var(--color-ink)_60%,transparent)] backdrop-blur-xl sm:p-6 lg:grid-cols-5">
+                        <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-surface to-tint p-6 sm:p-8 lg:col-span-3">
                             <Eyebrow>About TenaFi</Eyebrow>
                             <p className="mt-5 !font-display text-3xl !font-light leading-tight tracking-tight !text-ink sm:text-4xl">
                                 {stripHtml(getContent(hero, 'body', 'Guests log in, join your list, review you and come back. We install it and run it for you.'))}
@@ -107,7 +107,7 @@ function Hero({ section: hero, site, joinHref }) {
                                 </ul>
                             )}
                         </div>
-                        <div className="flex flex-col justify-center gap-3 rounded-3xl bg-ink p-6 text-white sm:p-8 lg:col-span-2">
+                        <div className="flex flex-col justify-center gap-3 rounded-3xl bg-panel p-6 text-white sm:p-8 lg:col-span-2">
                             <Eyebrow light>Book a demo</Eyebrow>
                             <p className="!font-display text-2xl !font-light leading-snug !text-white">
                                 {priceLine.includes('{price}') && !cheapest ? 'Book a demo. We install it for you.' : priceLine.replace('{price}', cheapest)}

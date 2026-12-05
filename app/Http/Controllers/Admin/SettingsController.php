@@ -67,6 +67,7 @@ class SettingsController extends Controller
             'v2_pages_enabled' => 'sometimes|in:0,1',
             'v2_live' => 'sometimes|in:0,1',
             'pricing_page_enabled' => 'sometimes|in:0,1',
+            'v2_dark_mode_enabled' => 'sometimes|in:0,1',
             'event_accounts_enabled' => 'sometimes|in:0,1',
             'teams_enabled' => 'sometimes|in:0,1',
             'staff_wifi_enabled' => 'sometimes|in:0,1',

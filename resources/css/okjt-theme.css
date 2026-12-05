@@ -44,4 +44,49 @@
 
 :root {
   color-scheme: only light;
+  --okjt-color-mode: light;
+}
+
+:root[data-theme="dark"] {
+  --color-ink: #F1F0EB;
+  --color-ink-deep: #08090B;
+  --color-body: #CED2D9;
+  --color-soft: #B3B8C2;
+  --color-muted: #A3A9B5;
+  --color-faint: #8A909C;
+  --color-accent: #FFD300;
+  --color-accent-strong: #FFDD33;
+  --color-accent-dark: #FFE466;
+  --color-accent-soft: #FFD300;
+  --color-line: #2F3239;
+  --color-line-strong: #3C4048;
+  --color-tint: #16181C;
+  --color-paper: #0F1013;
+  --color-paper-warm: #131418;
+  --color-positive: #34D399;
+  --color-positive-dark: #6EE7B7;
+  --color-surface: #1A1C21;
+  --color-contrast: #ffffff;
+  --color-fill: #FFD300;
+  --color-fill-hover: #FFDD33;
+  --color-on-ink: #0E0E0E;
+  --color-panel: #08090B;
+  --color-tone-50: oklch(14.7% 0.004 49.25);
+  --color-tone-100: oklch(21.6% 0.006 56.043);
+  --color-tone-200: oklch(26.8% 0.007 34.298);
+  --color-tone-300: oklch(37.4% 0.01 67.558);
+  --color-tone-400: oklch(44.4% 0.011 73.639);
+  --color-tone-500: oklch(55.3% 0.013 58.071);
+  --color-tone-600: oklch(70.9% 0.01 56.259);
+  --color-tone-700: oklch(86.9% 0.005 56.366);
+  --color-tone-800: oklch(92.3% 0.003 48.717);
+  --color-tone-900: oklch(97% 0.001 106.424);
+  --color-tone-950: oklch(98.5% 0.001 106.423);
+  color-scheme: only dark;
+  --okjt-color-mode: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: only light;
+  --okjt-color-mode: light;
 }

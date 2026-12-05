@@ -9,7 +9,7 @@
 }
 
 .install-step {
-    @apply flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white;
+    @apply flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface;
 }
 
 .install-step:first-child {

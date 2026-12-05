@@ -9,7 +9,7 @@ import { devicesFrom, formatKes, contentText as text } from '@/lib/devices';
 import './Pricing.css';
 import './Device.css';
 
-const PICTURE = { light: 'bg-paper-warm', yellow: 'bg-accent-soft', dark: 'bg-ink' };
+const PICTURE = { light: 'bg-paper-warm', yellow: 'bg-accent-soft', dark: 'bg-panel' };
 
 /**
  * A TenaFi device's own page (/pricing/lite, /pricing/pro, /pricing/outdoor):
@@ -67,7 +67,7 @@ export default function V2Device({ section, index, pay = null, seo = {} }) {
                 </section>
 
                 {(device.specs.length > 0 || device.highlights.length > 0) && (
-                    <section className="bg-white py-16">
+                    <section className="bg-surface py-16">
                         <Container>
                             <div className="device-details">
                                 {device.specs.length > 0 && (
@@ -110,7 +110,7 @@ export default function V2Device({ section, index, pay = null, seo = {} }) {
                 <InstallSteps section={section} />
 
                 {included.length > 0 && (
-                    <section className={`${SECTION_OFFSET} bg-white py-16`}>
+                    <section className={`${SECTION_OFFSET} bg-surface py-16`}>
                         <Container>
                             <h2 className="device-details__title">{text(section, 'included_title', 'Included with every TenaFi device')}</h2>
                             <ul className="device-list device-list--grid">

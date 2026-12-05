@@ -31,6 +31,19 @@
                 } catch (e) {}
             })();
         </script>
+        {{-- Public pages' dark mode (okjt.config.js theme.dark, Admin -> Settings): opens a v2 page in the visitor's saved or device mode before it draws. Same rule as V2Site.jsx. --}}
+        @if (str_starts_with($page['component'] ?? '', 'Public/V2/') && ! empty($page['props']['darkMode']))
+        <script>
+            (function () {
+                try {
+                    var m = null;
+                    try { m = localStorage.getItem('okjt-color-mode'); } catch (e) {}
+                    if (m !== 'light' && m !== 'dark') m = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : null;
+                    if (m) document.documentElement.setAttribute('data-theme', m);
+                } catch (e) {}
+            })();
+        </script>
+        @endif
 
         <meta property="og:type" content="website">
         <meta property="og:url" content="{{ $metaUrl }}">

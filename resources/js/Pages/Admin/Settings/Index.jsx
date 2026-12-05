@@ -152,6 +152,7 @@ export default function Index({ settings, logos = [] }) {
             v2_pages_enabled: flattened.v2_pages_enabled || '0',
             v2_live: flattened.v2_live ?? '1',
             pricing_page_enabled: flattened.pricing_page_enabled || '0',
+            v2_dark_mode_enabled: flattened.v2_dark_mode_enabled || '0',
             event_accounts_enabled: flattened.event_accounts_enabled || '0',
             teams_enabled: flattened.teams_enabled || '0',
             staff_wifi_enabled: flattened.staff_wifi_enabled || '0',
@@ -391,6 +392,12 @@ export default function Index({ settings, logos = [] }) {
                                         label="Pricing page: show /pricing (TenaFi Lite, Pro and Outdoor, and the two ways to pay) to everyone, and link to it from each page's pricing. Admins can always preview it. Prices are edited in Public Pages → Devices & pricing."
                                         checked={data.settings.pricing_page_enabled === '1'}
                                         onChange={() => updateSetting('pricing_page_enabled', data.settings.pricing_page_enabled === '1' ? '0' : '1')}
+                                    />
+
+                                    <CheckboxField
+                                        label="Dark mode on the public pages: a light/dark switch in the top bar of /, /hosts, /business, /events and /pricing, and dark pages for visitors whose phone or computer is set to dark. Admins can always try it. The dashboard keeps its own setting."
+                                        checked={data.settings.v2_dark_mode_enabled === '1'}
+                                        onChange={() => updateSetting('v2_dark_mode_enabled', data.settings.v2_dark_mode_enabled === '1' ? '0' : '1')}
                                     />
 
                                     <CheckboxField

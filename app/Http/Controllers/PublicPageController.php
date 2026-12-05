@@ -183,6 +183,17 @@ class PublicPageController extends Controller
         return filter_var(Setting::getValue('pricing_page_enabled', '0'), FILTER_VALIDATE_BOOLEAN);
     }
 
+    /**
+     * The public pages' dark mode and its light/dark toggle in the top bar: for
+     * everyone once switched on in Admin -> Settings (off to start), and for
+     * admins always, so it can be tried first.
+     */
+    public static function darkModeEnabled(): bool
+    {
+        return filter_var(Setting::getValue('v2_dark_mode_enabled', '0'), FILTER_VALIDATE_BOOLEAN)
+            || (bool) Auth::user()?->isAdmin();
+    }
+
     /** The v2 pages are open to everyone when switched on, and to admins always. */
     public static function v2Visible(): bool
     {
@@ -223,6 +234,8 @@ class PublicPageController extends Controller
             'demo' => DemoController::enabled(),
             // Pricing sections link to /pricing once it's switched on.
             'pricingPage' => static::pricingPageEnabled() ? '/pricing' : null,
+            // The dark mode and its toggle in the top bar (Settings; admins always).
+            'darkMode' => static::darkModeEnabled(),
             // Device prices, for the sign-up form's summary.
             'devices' => LandingPage::liveDevices(),
             'seo' => $this->seo($site['seo'] ?? null, $pageSeo, $path, $index),
