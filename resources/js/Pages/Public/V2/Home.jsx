@@ -95,7 +95,7 @@ function Hero({ section: hero, site, joinHref }) {
                 title={<Html html={title} className="v2-hero-title" />}
                 text={<Html html={getContent(hero, 'subtitle', '')} />}
                 after={(
-                    <div className="grid gap-4 rounded-[2rem] bg-surface/85 p-4 shadow-[0_40px_90px_-40px_color-mix(in_srgb,var(--color-ink)_60%,transparent)] backdrop-blur-xl sm:p-6 lg:grid-cols-5">
+                    <div className="grid gap-4 rounded-[2rem] bg-surface/85 p-4 shadow-[0_40px_90px_-40px_color-mix(in_srgb,var(--okjt-shadow,var(--color-ink))_60%,transparent)] backdrop-blur-xl sm:p-6 lg:grid-cols-5">
                         <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-surface to-tint p-6 sm:p-8 lg:col-span-3">
                             <Eyebrow>About TenaFi</Eyebrow>
                             <p className="mt-5 !font-display text-3xl !font-light leading-tight tracking-tight !text-ink sm:text-4xl">

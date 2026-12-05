@@ -223,6 +223,14 @@
     text-shadow: 0 2px 18px color-mix(in srgb, var(--color-ink-deep) 55%, transparent);
 }
 
+/* Dark mode (Admin -> Settings): shadows are black. The kit's cards and the
+   v2 pages' own tint their shadow with --okjt-shadow (default: ink), and ink
+   is near-white in dark mode, which made a white glow round every card. Only
+   the v2 pages set data-theme, so the dashboard is untouched. */
+:root[data-theme="dark"] {
+    --okjt-shadow: #000000;
+}
+
 /* Dark mode (Admin -> Settings): the offer's steps, the device picker and the
    price example come from the previous design (PlanOffer.css), in its own
    white and near-black; on the v2 pages they follow the theme instead. */
