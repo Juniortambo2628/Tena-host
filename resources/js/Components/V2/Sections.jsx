@@ -544,7 +544,7 @@ export function Pricing({ section, site, id, joinHref, devicesLink = true }) {
                     {/* The kit's plan cards (PricingSection), drawn here so the steps and picker sit above them. */}
                     <div className={`v2-pricing__grid ${plans.length > 3 ? 'v2-pricing__grid--4' : 'v2-pricing__grid--3'}`}>
                         {plans.map((plan) => (
-                            <div key={plan.id} className={`relative flex min-w-0 flex-col overflow-hidden rounded-[2rem] p-8 ${plan.highlight ? 'bg-panel text-white shadow-[0_40px_80px_-40px_color-mix(in_srgb,var(--color-ink)_80%,transparent)]' : 'border border-line bg-surface'}`}>
+                            <div key={plan.id} className={`relative flex min-w-0 flex-col overflow-hidden rounded-[2rem] p-8 ${plan.highlight ? 'bg-panel text-white shadow-[0_40px_80px_-40px_color-mix(in_srgb,var(--okjt-shadow,var(--color-ink))_80%,transparent)]' : 'border border-line bg-surface'}`}>
                                 {plan.highlight && <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent-soft/20 blur-2xl" aria-hidden="true" />}
                                 <div className={`text-xs font-semibold uppercase tracking-[0.2em] ${plan.highlight ? 'text-accent-soft' : 'text-accent'}`}>{plan.name}</div>
                                 <div className={`mt-3 font-display text-3xl font-light tracking-tight sm:text-4xl ${plan.highlight ? 'text-white' : 'text-ink'}`}>
@@ -638,7 +638,7 @@ export function Trial({ section, site, id, joinHref }) {
                     </h2>
                     <p className="mx-auto mt-4 max-w-xl text-soft">{stripHtml(getContent(section, 'body', ''))}</p>
                     {showOffer && (
-                        <div className="mx-auto mt-8 max-w-3xl rounded-[1.75rem] bg-surface/90 p-6 text-left text-ink shadow-[0_20px_60px_-30px_color-mix(in_srgb,var(--color-ink)_40%,transparent)] sm:p-8">
+                        <div className="mx-auto mt-8 max-w-3xl rounded-[1.75rem] bg-surface/90 p-6 text-left text-ink shadow-[0_20px_60px_-30px_color-mix(in_srgb,var(--okjt-shadow,var(--color-ink))_40%,transparent)] sm:p-8">
                             <PricingSteps steps={offer.steps} freeMonths={offer.freeMonths} headline={offer.headline} compact className="sm:!grid-cols-3" />
                             {deviceLine && <p className="mt-5 text-sm font-semibold text-ink">{deviceLine}</p>}
                         </div>
@@ -652,7 +652,7 @@ export function Trial({ section, site, id, joinHref }) {
                         <div className="mx-auto mt-9 flex max-w-3xl flex-col flex-wrap justify-center gap-3 sm:flex-row">
                             {buttons.map((b, i) => (b.href.startsWith('https://wa.me/')
                                 ? (
-                                    <a key={i} href={b.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-surface px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-ink shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--color-ink)_35%,transparent)] hover:bg-tint">
+                                    <a key={i} href={b.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-surface px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-ink shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--okjt-shadow,var(--color-ink))_35%,transparent)] hover:bg-tint">
                                         {b.label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                                     </a>
                                 )
