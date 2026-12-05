@@ -52,6 +52,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="{{ $design['accent'] }}">
+    {{-- Browsers that recolour pages themselves (Safari's Adaptive Dark Mode, Chrome's Auto Dark Mode) show this page's own colours. 'only light' keeps native controls as they have always drawn, which the dark templates rely on (.sp--dark select option). --}}
+    <meta name="color-scheme" content="only light">
     <title>@yield('title')</title>
     @include('partials.favicon')
     @include('portal.partials.splash-styles')

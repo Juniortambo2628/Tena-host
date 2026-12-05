@@ -48,6 +48,16 @@ class SplashTemplatesTest extends TestCase
         $this->assertSame('food', SplashDesign::template('nocturne')['group']);
     }
 
+    public function test_every_template_keeps_its_own_colours_in_browsers_that_darken_pages(): void
+    {
+        $property = $this->property(['template' => 'bento'], ['business_type' => 'cafe']);
+
+        foreach (SplashDesign::TEMPLATES as $template) {
+            $property->update(['branding_json' => ['template' => $template]]);
+            $this->splash()->assertOk()->assertSee('<meta name="color-scheme" content="only light">', false);
+        }
+    }
+
     public function test_every_template_renders_on_phone_markup(): void
     {
         $property = $this->property(['template' => 'bento'], ['business_type' => 'cafe']);
