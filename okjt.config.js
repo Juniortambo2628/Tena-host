@@ -65,6 +65,8 @@ export default {
                 accentStrong: '#FFDD33',
                 accentDark: '#FFE466',
                 accentSoft: '#FFD300',
+                // Dark words on the yellow, as on the yellow buttons.
+                onAccent: '#0E0E0E',
                 line: '#2F3239',
                 lineStrong: '#3C4048',
                 tint: '#16181C',
