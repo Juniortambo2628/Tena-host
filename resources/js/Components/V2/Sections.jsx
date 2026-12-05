@@ -254,7 +254,7 @@ export function Gap({ section, id }) {
                         const Icon = dark ? Check : X;
                         const points = textLines(col.points);
                         return (
-                            <div key={i} className={`rounded-[2rem] p-8 sm:p-10 ${dark ? 'bg-ink text-white' : 'border border-line bg-white'}`}>
+                            <div key={i} className={`rounded-[2rem] p-8 sm:p-10 ${dark ? 'bg-panel text-white' : 'border border-line bg-surface'}`}>
                                 <div className={`text-xs font-semibold uppercase tracking-[0.2em] ${dark ? 'text-accent-soft' : 'text-muted'}`}>{stripHtml(col.label)}</div>
                                 {stripHtml(col.text) && <p className={`mt-4 text-sm ${dark ? 'text-white/80' : 'text-soft'}`}>{stripHtml(col.text)}</p>}
                                 <ul className="mt-6 space-y-4 text-sm leading-relaxed">
@@ -352,7 +352,7 @@ export function Showcase({ section, id }) {
     if (!items.length) return null;
 
     return (
-        <section id={id} className={`${SECTION_OFFSET} bg-white py-24`}>
+        <section id={id} className={`${SECTION_OFFSET} bg-surface py-24`}>
             <Container>
                 <ShowcaseCarousel
                     eyebrow={stripHtml(getContent(section, 'badge', ''))}
@@ -384,7 +384,7 @@ export function HowItWorks({ section, site, id }) {
                         const image = getUpload(section, `step_${i}_image`);
                         const badge = comingSoonBadge(site, s.feature);
                         return (
-                            <li key={i} className="flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white">
+                            <li key={i} className="flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface">
                                 {image && <img src={image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />}
                                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                                     <span className="font-display text-5xl font-extralight tabular-nums text-accent">{String(stripHtml(s.step) || i + 1).padStart(2, '0')}</span>
@@ -399,7 +399,7 @@ export function HowItWorks({ section, site, id }) {
                 {cards.length > 0 && (
                     <div className="mt-5 grid gap-5 md:grid-cols-2">
                         {cards.map((c, i) => (
-                            <div key={i} className="rounded-[1.75rem] bg-ink p-7 text-white sm:p-8">
+                            <div key={i} className="rounded-[1.75rem] bg-panel p-7 text-white sm:p-8">
                                 <h3 className="!font-display text-xl !font-normal !text-white">{stripHtml(c.title)}</h3>
                                 <p className="mt-2 text-sm leading-relaxed text-white/75">{stripHtml(c.text)}</p>
                             </div>
@@ -425,7 +425,7 @@ export function CompareTable({ section, id }) {
     if (!rows.length) return null;
 
     return (
-        <section id={id} className={`${SECTION_OFFSET} bg-white py-24`}>
+        <section id={id} className={`${SECTION_OFFSET} bg-surface py-24`}>
             <Container>
                 <SectionHeading
                     eyebrow={stripHtml(getContent(section, 'badge', ''))}
@@ -467,7 +467,7 @@ export function Credibility({ section, id }) {
     return (
         <section id={id} className={`${SECTION_OFFSET} py-24`}>
             <Container className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-14">
-                <div className="group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:p-10">
+                <div className="group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-[2rem] bg-panel p-8 text-white sm:p-10">
                     {image && <><Photo image={image} className="-z-10" /><div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-deep/90 via-ink-deep/40 to-transparent" /></>}
                     {quote && <blockquote className="!font-display text-3xl !font-light leading-snug tracking-tight !text-white sm:text-4xl">{quote}</blockquote>}
                     {stripHtml(getContent(section, 'quote_name', '')) && <p className="mt-6 text-sm text-white/70">{stripHtml(getContent(section, 'quote_name', ''))}</p>}
@@ -544,7 +544,7 @@ export function Pricing({ section, site, id, joinHref, devicesLink = true }) {
                     {/* The kit's plan cards (PricingSection), drawn here so the steps and picker sit above them. */}
                     <div className={`v2-pricing__grid ${plans.length > 3 ? 'v2-pricing__grid--4' : 'v2-pricing__grid--3'}`}>
                         {plans.map((plan) => (
-                            <div key={plan.id} className={`relative flex min-w-0 flex-col overflow-hidden rounded-[2rem] p-8 ${plan.highlight ? 'bg-ink text-white shadow-[0_40px_80px_-40px_color-mix(in_srgb,var(--color-ink)_80%,transparent)]' : 'border border-line bg-white'}`}>
+                            <div key={plan.id} className={`relative flex min-w-0 flex-col overflow-hidden rounded-[2rem] p-8 ${plan.highlight ? 'bg-panel text-white shadow-[0_40px_80px_-40px_color-mix(in_srgb,var(--color-ink)_80%,transparent)]' : 'border border-line bg-surface'}`}>
                                 {plan.highlight && <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent-soft/20 blur-2xl" aria-hidden="true" />}
                                 <div className={`text-xs font-semibold uppercase tracking-[0.2em] ${plan.highlight ? 'text-accent-soft' : 'text-accent'}`}>{plan.name}</div>
                                 <div className={`mt-3 font-display text-3xl font-light tracking-tight sm:text-4xl ${plan.highlight ? 'text-white' : 'text-ink'}`}>
@@ -596,7 +596,7 @@ export function Faq({ section, id }) {
     if (!items.length) return null;
 
     return (
-        <div className="bg-white">
+        <div className="bg-surface">
             <FaqSection
                 id={id}
                 items={items}
@@ -638,7 +638,7 @@ export function Trial({ section, site, id, joinHref }) {
                     </h2>
                     <p className="mx-auto mt-4 max-w-xl text-soft">{stripHtml(getContent(section, 'body', ''))}</p>
                     {showOffer && (
-                        <div className="mx-auto mt-8 max-w-3xl rounded-[1.75rem] bg-white/90 p-6 text-left text-ink shadow-[0_20px_60px_-30px_color-mix(in_srgb,var(--color-ink)_40%,transparent)] sm:p-8">
+                        <div className="mx-auto mt-8 max-w-3xl rounded-[1.75rem] bg-surface/90 p-6 text-left text-ink shadow-[0_20px_60px_-30px_color-mix(in_srgb,var(--color-ink)_40%,transparent)] sm:p-8">
                             <PricingSteps steps={offer.steps} freeMonths={offer.freeMonths} headline={offer.headline} compact className="sm:!grid-cols-3" />
                             {deviceLine && <p className="mt-5 text-sm font-semibold text-ink">{deviceLine}</p>}
                         </div>
@@ -652,7 +652,7 @@ export function Trial({ section, site, id, joinHref }) {
                         <div className="mx-auto mt-9 flex max-w-3xl flex-col flex-wrap justify-center gap-3 sm:flex-row">
                             {buttons.map((b, i) => (b.href.startsWith('https://wa.me/')
                                 ? (
-                                    <a key={i} href={b.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-ink shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--color-ink)_35%,transparent)] hover:bg-tint">
+                                    <a key={i} href={b.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-surface px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-ink shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--color-ink)_35%,transparent)] hover:bg-tint">
                                         {b.label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                                     </a>
                                 )

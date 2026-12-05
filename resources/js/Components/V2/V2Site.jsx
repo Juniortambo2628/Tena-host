@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo } from 'react';
 import { usePage } from '@inertiajs/react';
 import { InertiaRouter } from '@okjt/inertia';
 import { SiteProvider } from '@okjt/site';
+import { ThemeToggle, useColorMode } from '@okjt/ui/color-mode';
 import { ShieldCheck, Wifi, Sparkles } from 'lucide-react';
 import { getContent, extractItems, stripHtml } from '@/lib/cms';
 import { useBrand } from '@/Components/BrandLogo';
@@ -25,6 +26,7 @@ export default function V2Site({ places, media, joinHref = '#paths', children })
     // Set before the sections render, so their links follow the current address.
     v2Base = props.v2Base ?? (url.startsWith('/v2') ? '/v2' : '');
     const site = useV2SiteConfig({ places, media, joinHref });
+    useColorModeScope(Boolean(props.darkMode));
 
     return (
         <InertiaRouter>
@@ -33,6 +35,38 @@ export default function V2Site({ places, media, joinHref = '#paths', children })
             </SiteProvider>
         </InertiaRouter>
     );
+}
+
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/**
+ * The public pages' dark mode (okjt.config.js theme.dark), while it's switched
+ * on in Admin -> Settings (the page's darkMode prop): the visitor's saved
+ * choice, else their device's mode. Off, or on leaving for the dashboard, the
+ * pages are light. The head script in app.blade.php does the same before the
+ * first paint.
+ */
+function useColorModeScope(enabled) {
+    useBrowserLayoutEffect(() => {
+        const root = document.documentElement;
+        const media = window.matchMedia?.('(prefers-color-scheme: dark)');
+        const apply = () => {
+            let mode = null;
+            if (enabled) {
+                try { mode = localStorage.getItem('okjt-color-mode'); } catch { /* storage blocked */ }
+                if (mode !== 'light' && mode !== 'dark') mode = media?.matches ? 'dark' : null;
+            }
+            if (mode) root.setAttribute('data-theme', mode);
+            else root.removeAttribute('data-theme');
+            window.dispatchEvent(new Event('okjt-color-mode'));
+        };
+        apply();
+        if (enabled) media?.addEventListener?.('change', apply);
+        return () => {
+            media?.removeEventListener?.('change', apply);
+            root.removeAttribute('data-theme');
+        };
+    }, [enabled]);
 }
 
 // "/v2" while previewing the v2 pages, "" once they're the live site (the page's v2Base prop).
@@ -55,7 +89,7 @@ const PHOTOS = { url: (key) => key || '', alt: () => '' };
  * `media` (screens shown in a phone or browser frame, by key).
  */
 function useV2SiteConfig({ places = NONE, media = NONE, joinHref }) {
-    const { site = {}, seo = {}, auth, pricingPage } = usePage().props;
+    const { site = {}, seo = {}, auth, pricingPage, darkMode } = usePage().props;
     const brand = useBrand();
     const signedIn = Boolean(auth?.user);
 
@@ -87,6 +121,8 @@ function useV2SiteConfig({ places = NONE, media = NONE, joinHref }) {
                 // Once /pricing is on (Admin -> Settings), the header's Pricing link goes there.
                 .map((l) => (pricingPage && /^\/?#pricing$/.test(l.to) ? { ...l, to: pricingPage } : l))
                 .map((l) => ({ ...l, to: l.to.startsWith('#') ? `${v2Base || '/'}${l.to}` : v2Link(l.to) })),
+            // The light/dark toggle in the top bar, while dark mode is on (Admin -> Settings).
+            ...(darkMode ? { themeToggle: ThemeToggle, useColorMode } : {}),
             useAccount: () => ({ signedIn }),
             // TenaFi has no public sign-in (it's fully managed): the quieter link is a WhatsApp chat.
             accountLinks: {
@@ -121,5 +157,5 @@ function useV2SiteConfig({ places = NONE, media = NONE, joinHref }) {
                 pages: {},
             },
         };
-    }, [site, seo, brand, signedIn, places, media, joinHref, v2Base, pricingPage]);
+    }, [site, seo, brand, signedIn, places, media, joinHref, v2Base, pricingPage, darkMode]);
 }
