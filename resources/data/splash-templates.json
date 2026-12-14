@@ -22,7 +22,7 @@
     },
     {
       "id": "events",
-      "label": "Events & members clubs"
+      "label": "Studios, events & clubs"
     }
   ],
   "businessTypes": [
@@ -144,6 +144,27 @@
       "group": "retail",
       "template": "corner",
       "sample": "Afya Pharmacy"
+    },
+    {
+      "id": "studio",
+      "label": "Photo or video studio",
+      "group": "events",
+      "template": "halo",
+      "sample": "Lenzi Studio"
+    },
+    {
+      "id": "event",
+      "label": "Event, launch or party",
+      "group": "events",
+      "template": "halo",
+      "sample": "Launch Night"
+    },
+    {
+      "id": "club",
+      "label": "Members club",
+      "group": "events",
+      "template": "society",
+      "sample": "The Kilele Club"
     }
   ],
   "templates": [
