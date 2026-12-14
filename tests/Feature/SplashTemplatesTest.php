@@ -137,6 +137,31 @@ class SplashTemplatesTest extends TestCase
         $this->assertFalse($property->branding_json['sections']['stays']);
     }
 
+    public function test_a_photo_or_video_studio_starts_from_the_halo_template_as_a_business(): void
+    {
+        $host = User::factory()->create(['role' => 'host']);
+
+        $this->actingAs($host)->post(route('host.properties.store'), [
+            'name' => 'Lenzi Studio', 'business_type' => 'studio', 'occupancy_threshold' => 20,
+            'branding_json' => ['template' => 'halo', 'accent' => '#E8A85C'],
+        ])->assertSessionHasNoErrors();
+
+        $property = $host->properties()->sole();
+        $this->assertSame('studio', $property->business_type);
+        $this->assertSame('halo', SplashDesign::recommendedTemplate('studio'));
+        $this->assertSame('events', SplashDesign::groupFor('studio'));
+        $this->assertTrue(SplashDesign::isBusiness($property));
+    }
+
+    public function test_every_business_type_group_has_at_least_one_type(): void
+    {
+        $catalog = SplashDesign::catalog();
+
+        foreach ($catalog['groups'] as $group) {
+            $this->assertContains($group['id'], array_column($catalog['businessTypes'], 'group'), $group['id']);
+        }
+    }
+
     public function test_business_type_must_be_one_of_the_catalogue(): void
     {
         $host = User::factory()->create(['role' => 'host']);

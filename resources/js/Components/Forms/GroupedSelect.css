@@ -1,0 +1,39 @@
+@reference "../../../css/theme.css";
+
+.grouped-select__button {
+    @apply w-full flex items-center justify-between gap-3 text-left bg-black/5 rounded-2xl px-6 py-4 outline-none font-bold focus:ring-4 focus:ring-black/5 transition-all;
+}
+
+.grouped-select__placeholder {
+    @apply text-black/40;
+}
+
+.grouped-select__chevron {
+    @apply shrink-0 text-black/50;
+}
+
+/* Headless UI sizes the panel to the space left on screen (--anchor-max-height). */
+.grouped-select__panel {
+    @apply z-[60] w-(--button-width) overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-black/10 outline-none;
+    max-height: min(var(--anchor-max-height, 60vh), 24rem);
+}
+
+.grouped-select__group {
+    @apply px-4 pt-3 pb-1 text-xs font-black uppercase tracking-widest text-black/40;
+}
+
+.grouped-select__option {
+    @apply flex items-center justify-between gap-3 cursor-pointer rounded-xl px-4 py-2.5 text-sm font-bold text-dark;
+}
+
+.grouped-select__option[data-focus] {
+    @apply bg-primary/20;
+}
+
+.grouped-select__check {
+    @apply invisible shrink-0;
+}
+
+.grouped-select__option[data-selected] .grouped-select__check {
+    @apply visible;
+}

@@ -16,11 +16,19 @@ import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
 import { T, useTerms } from '@/Components/Dashboard/Terms';
 import SplashEditor from '@/Components/Properties/SplashEditor';
 import { normalizeTemplate, templateGroups, businessTypes, businessType, recommendedTemplate, isBusinessType, applyTemplate, findTemplate } from '@/Components/Properties/splashTemplates';
+import GroupedSelect from '@/Components/Forms/GroupedSelect';
 import { useConfirm } from '@/hooks/useConfirm';
 import { BRAND_COLORS } from '@/constants';
 
 // The modal only picks the look; the Splash Studio owns the rest of branding_json.
 const quickDesign = (saved = {}) => ({ template: normalizeTemplate(saved?.template), accent: saved?.accent || BRAND_COLORS.primary });
+
+// The business types under their group headings, for the business type dropdown.
+const businessTypeGroups = templateGroups.map(group => ({
+    id: group.id,
+    label: group.label,
+    options: businessTypes.filter(b => b.group === group.id).map(b => ({ value: b.id, label: b.label })),
+}));
 
 // Register the plugins
 registerPlugin(FilePondPluginImagePreview);
@@ -144,19 +152,12 @@ export default function PropertyIndex({ properties, stats: live = {} }) {
                 <div className="space-y-6">
                     <div>
                         <label htmlFor="business_type" className="block text-xs font-black uppercase tracking-widest text-black/40 mb-3 ml-1">Business type</label>
-                        <select
+                        <GroupedSelect
                             id="business_type"
-                            className="w-full bg-black/5 border-none rounded-2xl px-6 py-4 outline-none font-bold focus:ring-4 focus:ring-black/5 transition-all"
                             value={data.business_type}
-                            onChange={e => chooseBusinessType(e.target.value)}
-                        >
-                            <option value="">Choose one</option>
-                            {templateGroups.map(group => (
-                                <optgroup key={group.id} label={group.label}>
-                                    {businessTypes.filter(b => b.group === group.id).map(b => <option key={b.id} value={b.id}>{b.label}</option>)}
-                                </optgroup>
-                            ))}
-                        </select>
+                            onChange={chooseBusinessType}
+                            groups={businessTypeGroups}
+                        />
                         <p className="text-xs text-black/40 mt-2 ml-1 font-bold">We use it to recommend a WiFi page template.</p>
                         {errors.business_type && <p className="text-red-500 text-xs mt-2 font-bold uppercase tracking-widest ml-1">{errors.business_type}</p>}
                     </div>
