@@ -21,6 +21,8 @@ class Property extends Model
         'name',
         'business_type',
         'address',
+        'latitude',
+        'longitude',
         'region',
         'staff_ssid',
         'staff_email_domain',
@@ -52,6 +54,8 @@ class Property extends Model
         'visitor_log' => 'boolean',
         'review_request_delay_hours' => 'integer',
         'occupancy_alerted_at' => 'datetime',
+        'latitude' => 'float',
+        'longitude' => 'float',
     ];
 
     protected $with = [
@@ -121,6 +125,12 @@ class Property extends Model
     }
 
     /** Review requests by email (Admin -> Settings), and the "ask everyone so far" button. */
+    /** The property form's map: pick the address by searching or dropping a pin (admin switch, starts off). */
+    public static function addressMapEnabled(): bool
+    {
+        return filter_var(Setting::getValue('address_map_enabled', '0'), FILTER_VALIDATE_BOOLEAN);
+    }
+
     public static function reviewEmailsEnabled(): bool
     {
         return filter_var(Setting::getValue('review_emails_enabled', '0'), FILTER_VALIDATE_BOOLEAN);

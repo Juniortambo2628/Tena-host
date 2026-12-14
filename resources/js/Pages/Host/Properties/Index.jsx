@@ -15,6 +15,7 @@ import 'filepond/dist/filepond.min.css';
 import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
 import { T, useTerms } from '@/Components/Dashboard/Terms';
 import SplashEditor from '@/Components/Properties/SplashEditor';
+import AddressPicker from '@/Components/Properties/AddressPicker';
 import { normalizeTemplate, templateGroups, businessTypes, businessType, recommendedTemplate, isBusinessType, applyTemplate, findTemplate } from '@/Components/Properties/splashTemplates';
 import GroupedSelect from '@/Components/Forms/GroupedSelect';
 import { useConfirm } from '@/hooks/useConfirm';
@@ -33,7 +34,7 @@ const businessTypeGroups = templateGroups.map(group => ({
 // Register the plugins
 registerPlugin(FilePondPluginImagePreview);
 
-export default function PropertyIndex({ properties, stats: live = {} }) {
+export default function PropertyIndex({ properties, stats: live = {}, addressMapEnabled = false }) {
     const { confirm, ConfirmDialogEl } = useConfirm();
     const t = useTerms();
     const { account, team, propertyTransfers } = usePage().props.auth || {};
@@ -52,6 +53,8 @@ export default function PropertyIndex({ properties, stats: live = {} }) {
         name: '',
         business_type: '',
         address: '',
+        latitude: '',
+        longitude: '',
         region: '',
         wifi_ssid: '',
         splash_image_path: '',
@@ -94,6 +97,8 @@ export default function PropertyIndex({ properties, stats: live = {} }) {
             name: property.name || '',
             business_type: property.business_type || '',
             address: property.address || '',
+            latitude: property.latitude ?? '',
+            longitude: property.longitude ?? '',
             region: property.region || '',
             wifi_ssid: property.wifi_ssid || '',
             splash_image_path: property.splash_image_path || '',
@@ -173,14 +178,25 @@ export default function PropertyIndex({ properties, stats: live = {} }) {
                         {errors.name && <p className="text-red-500 text-xs mt-2 font-bold uppercase tracking-widest ml-1">{errors.name}</p>}
                     </div>
                     <div>
-                        <label className="block text-xs font-black uppercase tracking-widest text-black/40 mb-3 ml-1">Address</label>
+                        <label htmlFor="property-address" className="block text-xs font-black uppercase tracking-widest text-black/40 mb-3 ml-1">Address</label>
+                        {addressMapEnabled && (
+                            <div className="mb-3">
+                                <AddressPicker
+                                    latitude={data.latitude === '' ? null : Number(data.latitude)}
+                                    longitude={data.longitude === '' ? null : Number(data.longitude)}
+                                    onPick={({ address, latitude, longitude }) => setData(d => ({ ...d, latitude, longitude, address: address || d.address }))}
+                                />
+                            </div>
+                        )}
                         <textarea
+                            id="property-address"
                             rows="2"
                             className="w-full bg-black/5 border-none rounded-2xl px-6 py-4 outline-none font-bold focus:ring-4 focus:ring-black/5 transition-all resize-none"
                             placeholder="Full physical address"
                             value={data.address}
                             onChange={e => setData('address', e.target.value)}
                         />
+                        {(errors.address || errors.latitude || errors.longitude) && <p className="text-red-500 text-xs mt-2 font-bold uppercase tracking-widest ml-1">{errors.address || errors.latitude || errors.longitude}</p>}
                     </div>
                     {account && account.type !== 'host' && (
                         <div>

@@ -25,6 +25,7 @@ class PropertyController extends Controller
         return Inertia::render('Host/Properties/Index', [
             'properties' => $properties,
             'stats' => $stats->forHost(Auth::user()),
+            'addressMapEnabled' => Property::addressMapEnabled(),
         ]);
     }
 
@@ -238,6 +239,9 @@ class PropertyController extends Controller
             'name' => 'required|string|max:255',
             'business_type' => ['nullable', Rule::in(SplashDesign::businessTypes())],
             'address' => 'nullable|string|max:255',
+            // The pin from the map picker; both or neither.
+            'latitude' => 'nullable|numeric|between:-90,90|required_with:longitude',
+            'longitude' => 'nullable|numeric|between:-180,180|required_with:latitude',
             // Groups a business's sites ("Nairobi branches"); not used by rental accounts.
             'region' => 'nullable|string|max:80',
             // Staff WiFi: the site's staff network and, optionally, the work email domain staff sign in with.

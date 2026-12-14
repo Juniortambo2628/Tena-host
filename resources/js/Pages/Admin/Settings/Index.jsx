@@ -159,6 +159,7 @@ export default function Index({ settings, logos = [] }) {
             wifi_qr_enabled: flattened.wifi_qr_enabled || '0',
             visitor_log_enabled: flattened.visitor_log_enabled || '0',
             review_emails_enabled: flattened.review_emails_enabled || '0',
+            address_map_enabled: flattened.address_map_enabled || '0',
             event_billing_enabled: flattened.event_billing_enabled || '0',
             device_financing_enabled: flattened.device_financing_enabled || '0',
             property_transfers_enabled: flattened.property_transfers_enabled || '0',
@@ -440,6 +441,12 @@ export default function Index({ settings, logos = [] }) {
                                         label="Review emails: a site can send its thank-you and Google review request as an email in its own name, logo and colour, and ask everyone captured so far in one go"
                                         checked={data.settings.review_emails_enabled === '1'}
                                         onChange={() => updateSetting('review_emails_enabled', data.settings.review_emails_enabled === '1' ? '0' : '1')}
+                                    />
+
+                                    <CheckboxField
+                                        label="Address map: the Add/Edit property form gets a map to search for the address or drop a pin (OpenStreetMap). The address is filled in for the host and the pin is saved with the property."
+                                        checked={data.settings.address_map_enabled === '1'}
+                                        onChange={() => updateSetting('address_map_enabled', data.settings.address_map_enabled === '1' ? '0' : '1')}
                                     />
 
                                     <CheckboxField
