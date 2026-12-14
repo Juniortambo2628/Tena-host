@@ -1,0 +1,61 @@
+@reference "../../../css/theme.css";
+
+.address-picker {
+    @apply space-y-3;
+}
+
+.address-picker__search {
+    @apply relative;
+}
+
+.address-picker__search-icon {
+    @apply absolute left-5 top-1/2 -translate-y-1/2 text-black/40 pointer-events-none;
+}
+
+.address-picker__input {
+    @apply w-full bg-black/5 border-none rounded-2xl pl-12 pr-12 py-4 outline-none font-bold focus:ring-4 focus:ring-black/5 transition-all;
+}
+
+.address-picker__spinner {
+    @apply absolute right-5 top-1/2 -translate-y-1/2 text-black/40 animate-spin;
+}
+
+.address-picker__results {
+    @apply absolute z-[1001] left-0 right-0 mt-2 max-h-64 overflow-y-auto rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-black/10 list-none m-0;
+}
+
+.address-picker__result {
+    @apply flex items-start gap-3 cursor-pointer rounded-xl px-4 py-2.5 text-sm font-bold text-dark;
+}
+
+.address-picker__result svg {
+    @apply shrink-0 mt-0.5 text-black/40;
+}
+
+.address-picker__result:hover,
+.address-picker__result--active {
+    @apply bg-primary/20;
+}
+
+.address-picker__none {
+    @apply px-4 py-3 text-sm text-black/50;
+}
+
+.address-picker__map {
+    @apply h-56 w-full overflow-hidden rounded-2xl bg-black/5 z-0;
+}
+
+.address-picker__hint {
+    @apply text-xs text-black/40 font-bold ml-1;
+}
+
+/* The pin: a brand-yellow drop with a dark centre. */
+.address-picker__pin span {
+    @apply absolute left-0 top-0 block h-7 w-7 rounded-full rounded-br-none bg-primary ring-2 ring-dark shadow-lg;
+    transform: rotate(45deg);
+}
+
+.address-picker__pin span::after {
+    @apply absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-dark;
+    content: "";
+}
