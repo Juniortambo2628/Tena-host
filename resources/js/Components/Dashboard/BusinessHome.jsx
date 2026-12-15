@@ -14,7 +14,7 @@ import './BusinessHome.css';
 
 const percent = (value) => (value == null ? '—' : `${value}%`);
 const NETWORK = { online: 'Online', partial: 'Partial', offline: 'Offline', none: 'No access point' };
-const NETWORK_COLORS = { online: 'bg-green-100 text-green-700', partial: 'bg-amber-100 text-amber-700', offline: 'bg-red-100 text-red-700', 'no access point': 'bg-black/5 text-black/40' };
+const NETWORK_COLORS = { online: 'success', partial: 'warning', offline: 'danger', 'no access point': 'neutral' };
 
 /**
  * The home of a business (or events) account: customers, how many come

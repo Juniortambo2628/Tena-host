@@ -15,6 +15,11 @@
     --color-muted: #5B6170;
     /* The warm off-white behind the dashboard. */
     --color-canvas: #FDFCF7;
+    /* Status colours (badges): dark enough for small text on their own 15% tint. */
+    --color-success: #1E7D45;
+    --color-warning: #9A5B00;
+    --color-danger: #B8352B;
+    --color-info: #2F5FC8;
 }
 
 /* Dark mode (dashboards only: DashboardLayout puts .dark on <html> when the
@@ -33,6 +38,10 @@
     --color-light: #23262c;
     --color-canvas: #0f1013;
     --color-muted: #a3a9b5;
+    --color-success: #5ACB8A;
+    --color-warning: #F0B64A;
+    --color-danger: #FF8076;
+    --color-info: #8DAAFF;
     --color-gray-50: #1e2025;
     --color-gray-100: #25282e;
     --color-gray-200: #2f3239;

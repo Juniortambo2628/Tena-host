@@ -14,7 +14,7 @@ import { dateRange } from '@/Components/Events/eventFormat';
 import './Index.css';
 
 const LABEL = { requested: 'To price', quoted: 'Quoted', paid: 'Paid' };
-const COLORS = { 'to price': 'bg-primary/20 text-dark', quoted: 'bg-amber-100 text-amber-700', paid: 'bg-green-100 text-green-700' };
+const COLORS = { 'to price': 'brand', quoted: 'warning', paid: 'success' };
 const kes = (n) => (n ? `KES ${Number(n).toLocaleString()}` : '—');
 
 /** Pay per event: organisers' quote requests, the price set for each, and payments. */

@@ -1,0 +1,35 @@
+@reference "../../../css/theme.css";
+
+.status-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold leading-5 whitespace-nowrap align-middle;
+}
+
+/* The dot takes the badge's text colour. */
+.status-badge::before {
+    @apply size-1.5 shrink-0 rounded-full bg-current;
+    content: "";
+}
+
+.status-badge--success {
+    @apply bg-success/15 text-success;
+}
+
+.status-badge--warning {
+    @apply bg-warning/15 text-warning;
+}
+
+.status-badge--danger {
+    @apply bg-danger/15 text-danger;
+}
+
+.status-badge--info {
+    @apply bg-info/15 text-info;
+}
+
+.status-badge--brand {
+    @apply bg-primary/25 text-dark;
+}
+
+.status-badge--neutral {
+    @apply bg-muted/15 text-muted;
+}

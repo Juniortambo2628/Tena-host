@@ -1,26 +1,57 @@
-const STATUS_COLORS = {
-    active: 'bg-green-100 text-green-700',
-    completed: 'bg-green-100 text-green-700',
-    fulfilled: 'bg-green-100 text-green-700',
-    online: 'bg-green-100 text-green-700',
-    pending: 'bg-amber-100 text-amber-700',
-    draft: 'bg-amber-100 text-amber-700',
-    paused: 'bg-amber-100 text-amber-700',
-    inactive: 'bg-red-100 text-red-700',
-    failed: 'bg-red-100 text-red-700',
-    cancelled: 'bg-red-100 text-red-700',
-    offline: 'bg-red/10 text-red/70',
-    archived: 'bg-black/5 text-black/40',
-    converted: 'bg-purple-100 text-purple-700',
+import React from 'react';
+import './StatusBadge.css';
+
+// Every dashboard status badge: a small title-case pill with a dot, coloured by
+// tone from the theme (success, warning, danger, info, brand, neutral), which
+// switches with light and dark mode.
+const TONES = ['success', 'warning', 'danger', 'info', 'brand', 'neutral'];
+
+// The tone for common statuses, when the page doesn't pass one.
+const STATUS_TONES = {
+    active: 'success',
+    completed: 'success',
+    fulfilled: 'success',
+    online: 'success',
+    paid: 'success',
+    connected: 'success',
+    pending: 'warning',
+    draft: 'warning',
+    paused: 'warning',
+    partial: 'warning',
+    inactive: 'danger',
+    failed: 'danger',
+    cancelled: 'danger',
+    offline: 'danger',
+    disconnected: 'danger',
+    error: 'danger',
+    archived: 'neutral',
+    converted: 'info',
 };
 
-export default function StatusBadge({ status, colors, className = '' }) {
-    const lowerStatus = status?.toLowerCase() || '';
-    const colorClass = colors?.[lowerStatus] || STATUS_COLORS[lowerStatus] || 'bg-black/5 text-black/40';
+// Small words stay lower case after the first word ("1 of 2 Online").
+const MINOR = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'via']);
+
+/** "needs payment" → "Needs Payment"; keeps capitals already there ("WiFi Online"). */
+export function titleCase(text) {
+    return String(text ?? '')
+        .replace(/_/g, ' ')
+        .split(' ')
+        .map((word, i) => (i > 0 && MINOR.has(word.toLowerCase()) ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1)))
+        .join(' ');
+}
+
+/**
+ * status: the text shown. tone: one of TONES; otherwise looked up in `colors`
+ * (a page's own status → tone map), then the common statuses above.
+ */
+export default function StatusBadge({ status, tone, colors, className = '' }) {
+    const key = String(status ?? '').toLowerCase();
+    const picked = tone || colors?.[key] || STATUS_TONES[key];
+    const finalTone = TONES.includes(picked) ? picked : 'neutral';
 
     return (
-        <span className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-widest ${colorClass} ${className}`}>
-            {status}
+        <span className={`status-badge status-badge--${finalTone} ${className}`}>
+            {titleCase(status)}
         </span>
     );
 }

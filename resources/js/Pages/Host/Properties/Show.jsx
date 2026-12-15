@@ -4,6 +4,7 @@ import { notify } from '@/Components/Toast';
 import './Show.css';
 import GlassCard from '@/Components/Dashboard/GlassCard';
 import PillButton from '@/Components/Dashboard/PillButton';
+import StatusBadge from '@/Components/Dashboard/StatusBadge';
 import DashboardHero from '@/Components/Dashboard/DashboardHero';
 import { Wifi, Users, Radio, MapPin, ArrowLeft, Trash2 } from 'lucide-react';
 import { T, useTerms } from '@/Components/Dashboard/Terms';
@@ -103,9 +104,9 @@ export default function PropertyShow({ property, wifi = {}, staffWifi = null, wi
                             </div>
                             {isRentals && <div className="host-properties-show-detail-row">
                                 <span className="host-properties-show-detail-label">PMS Integration</span>
-                                <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-widest ${property.pms_connection_status === 'connected' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                                    {property.pms_integration_type || 'None'} — {property.pms_connection_status}
-                                </span>
+                                {property.pms_integration_type
+                                    ? <StatusBadge status={`${property.pms_integration_type} ${property.pms_connection_status || 'pending'}`} tone={property.pms_connection_status === 'connected' ? 'success' : property.pms_connection_status === 'pending' ? 'warning' : 'danger'} />
+                                    : <StatusBadge status="Not linked" tone="neutral" />}
                             </div>}
                         </div>
                     </GlassCard>

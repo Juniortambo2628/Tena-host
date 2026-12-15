@@ -5,6 +5,7 @@ import './Index.css';
 import GlassCard from '@/Components/Dashboard/GlassCard';
 import PillButton from '@/Components/Dashboard/PillButton';
 import DashboardHero from '@/Components/Dashboard/DashboardHero';
+import StatusBadge from '@/Components/Dashboard/StatusBadge';
 import TabbedModal from '@/Components/Dashboard/TabbedModal';
 import { Plus, Download, Trash2, Info, Home, ArrowLeftRight } from 'lucide-react';
 import { FilePond, registerPlugin } from 'react-filepond';
@@ -31,14 +32,12 @@ const businessTypeGroups = templateGroups.map(group => ({
     options: businessTypes.filter(b => b.group === group.id).map(b => ({ value: b.id, label: b.label })),
 }));
 
-const BADGE = 'px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-sm whitespace-nowrap';
-
 // The site's WiFi at a glance, from its access points' last sync with the controller.
 function WifiBadge({ total = 0, online = 0 }) {
-    if (!total) return <span className={`${BADGE} bg-black/5 text-black/50`}>No access point</span>;
-    if (online === total) return <span className={`${BADGE} bg-green-100 text-green-700`}>WiFi online</span>;
-    if (online === 0) return <span className={`${BADGE} bg-red-100 text-red-700`}>WiFi offline</span>;
-    return <span className={`${BADGE} bg-amber-100 text-amber-700`}>{online} of {total} online</span>;
+    if (!total) return <StatusBadge status="No access point" tone="neutral" />;
+    if (online === total) return <StatusBadge status="WiFi online" tone="success" />;
+    if (online === 0) return <StatusBadge status="WiFi offline" tone="danger" />;
+    return <StatusBadge status={`${online} of ${total} online`} tone="warning" />;
 }
 
 // Register the plugins
@@ -361,13 +360,11 @@ export default function PropertyIndex({ properties, stats: live = {}, addressMap
                                 >
                                      <Home size={24}></Home>
                                 </Link>
-<div className="flex flex-col items-end gap-2">
+<div className="flex flex-col items-end gap-1.5">
                                     <WifiBadge total={property.access_points_count} online={property.access_points_online_count} />
                                     {/* Booking-system sync, only once one is linked. */}
                                     {isRentals && property.pms_integration_type && (
-                                        <span className={`${BADGE} ${property.pms_connection_status === 'connected' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                                            Bookings {property.pms_connection_status || 'pending'}
-                                        </span>
+                                        <StatusBadge status={`Bookings ${property.pms_connection_status || 'pending'}`} tone={property.pms_connection_status === 'connected' ? 'success' : property.pms_connection_status === 'pending' ? 'warning' : 'danger'} />
                                     )}
                                 </div>
                             </div>

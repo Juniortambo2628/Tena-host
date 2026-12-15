@@ -15,13 +15,13 @@ import './Index.css';
 
 const STATUS = { pending: 'Waiting', accepted: 'Cooling off', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled', expired: 'Expired', reversed: 'Reversed' };
 const COLORS = {
-    waiting: 'bg-primary/20 text-dark',
-    'cooling off': 'bg-amber-100 text-amber-700',
-    completed: 'bg-green-100 text-green-700',
-    declined: 'bg-black/5 text-muted',
-    cancelled: 'bg-black/5 text-muted',
-    expired: 'bg-black/5 text-muted',
-    reversed: 'bg-black/5 text-muted',
+    waiting: 'brand',
+    'cooling off': 'warning',
+    completed: 'success',
+    declined: 'neutral',
+    cancelled: 'neutral',
+    expired: 'neutral',
+    reversed: 'neutral',
 };
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 const kes = (n) => `KES ${Number(n || 0).toLocaleString()}`;
