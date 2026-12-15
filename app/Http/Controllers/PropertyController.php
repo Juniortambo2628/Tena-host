@@ -20,7 +20,12 @@ class PropertyController extends Controller
 
     public function index(PropertyStats $stats)
     {
-        $properties = Auth::user()->sites()->withCount(['guests', 'accessPoints'])->get();
+        // The card's WiFi badge: how many of the site's access points are online.
+        $properties = Auth::user()->sites()->withCount([
+            'guests',
+            'accessPoints',
+            'accessPoints as access_points_online_count' => fn ($q) => $q->where('status', 'online'),
+        ])->get();
 
         return Inertia::render('Host/Properties/Index', [
             'properties' => $properties,

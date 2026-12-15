@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import StatusBadge from '@/Components/Dashboard/StatusBadge';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { notify } from '@/Components/Toast';
 import GlassCard from '@/Components/Dashboard/GlassCard';
@@ -51,12 +52,7 @@ export default function UserShow({ user }) {
         });
     };
 
-    const roleColors = {
-        admin: 'bg-purple-100 text-purple-700',
-        host: 'bg-blue-100 text-blue-700',
-        staff: 'bg-amber-100 text-amber-700',
-        guest: 'bg-green-100 text-green-700',
-    };
+    const roleTones = { admin: 'brand', host: 'info', staff: 'warning', guest: 'success' };
 
     return (
         <>
@@ -98,9 +94,7 @@ export default function UserShow({ user }) {
                                         </div>
                                     ) : (
                                         <button onClick={() => setEditingRole(true)} className="flex items-center gap-1">
-                                            <span className={`user-role-badge ${roleColors[user.role] || 'role-default'}`}>
-                                                {user.role}
-                                            </span>
+                                            <StatusBadge status={user.role} colors={roleTones} className="mt-2" />
                                             <ChevronDown size={12} className="text-black/30" />
                                         </button>
                                     )}

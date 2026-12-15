@@ -1,4 +1,5 @@
 import React from 'react';
+import StatusBadge from '@/Components/Dashboard/StatusBadge';
 import { Head, Link, router } from '@inertiajs/react';
 import './Show.css';
 import GlassCard from '@/Components/Dashboard/GlassCard';
@@ -13,18 +14,9 @@ export default function OrderShow({ order }) {
         router.patch(route('host.orders.update', order.id), { status }, { preserveScroll: true });
     };
 
-    const statusBadge = (status) => {
-        const classes = {
-            pending: 'bg-primary/10 text-[#b39700]',
-            fulfilled: 'bg-green-100 text-green-700',
-            cancelled: 'bg-red-100 text-red-700',
-        };
-        return (
-            <span className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest ${classes[status]}`}>
-                {status}
-            </span>
-        );
-    };
+    const statusBadge = (status) => (
+        <StatusBadge status={status} colors={{ pending: 'brand', fulfilled: 'success', cancelled: 'danger' }} />
+    );
 
     return (
         <>

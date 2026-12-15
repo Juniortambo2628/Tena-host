@@ -24,26 +24,6 @@
     @apply text-sm font-bold text-black/40;
 }
 
-.user-role-badge {
-    @apply inline-block mt-2 px-3 py-1 rounded-lg text-xs font-semibold;
-}
-
-.role-admin {
-    @apply bg-purple-100 text-purple-700;
-}
-
-.role-host {
-    @apply bg-blue-100 text-blue-700;
-}
-
-.role-guest {
-    @apply bg-green-100 text-green-700;
-}
-
-.role-default {
-    @apply bg-gray-100 text-gray-700;
-}
-
 .user-info-list {
     @apply space-y-4;
 }

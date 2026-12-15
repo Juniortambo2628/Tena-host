@@ -14,14 +14,14 @@ import './Index.css';
 
 const kes = (n) => `KES ${Number(n || 0).toLocaleString()}`;
 const COLORS = {
-    active: 'bg-green-100 text-green-700',
-    overdue: 'bg-amber-100 text-amber-700',
-    suspended: 'bg-red-100 text-red-700',
-    'return requested': 'bg-amber-100 text-amber-700',
-    returned: 'bg-black/5 text-muted',
-    'paid off': 'bg-primary/20 text-dark',
-    'written off': 'bg-black/5 text-muted',
-    'lost or stolen': 'bg-red-100 text-red-700',
+    active: 'success',
+    overdue: 'warning',
+    suspended: 'danger',
+    'return requested': 'warning',
+    returned: 'neutral',
+    'paid off': 'brand',
+    'written off': 'neutral',
+    'lost or stolen': 'danger',
 };
 const INSTALMENT = { due: 'Due', partly_paid: 'Part paid', paid: 'Paid', waived: 'Waived' };
 const EVENT = { recorded: 'Recorded', payment: 'Payment', paid_off: 'Paid off', status: 'Status changed', note: 'Note', transferred: 'Moved to a new owner', transfer_reversed: 'Moved back to the previous owner' };

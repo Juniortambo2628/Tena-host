@@ -23,8 +23,8 @@ const ago = (iso) => {
 };
 
 const AP_LABEL = { online: 'Online', offline: 'Offline', never_seen: 'Not seen yet', unknown: 'Unknown' };
-const AP_COLORS = { online: 'bg-green-100 text-green-700', offline: 'bg-red-100 text-red-700', 'not seen yet': 'bg-black/5 text-muted', unknown: 'bg-black/5 text-muted' };
-const LEVEL_COLORS = { info: 'bg-black/5 text-dark', warning: 'bg-amber-100 text-amber-700', error: 'bg-red-100 text-red-700' };
+const AP_COLORS = { online: 'success', offline: 'danger', 'not seen yet': 'neutral', unknown: 'neutral' };
+const LEVEL_COLORS = { info: 'neutral', warning: 'warning', error: 'danger' };
 
 /**
  * Admin -> WiFi Portal: connect the UniFi controller step by step (with a

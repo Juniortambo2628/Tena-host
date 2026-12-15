@@ -98,7 +98,7 @@ export default function TeamIndex({ members, sites }) {
             id: 'status',
             header: 'Status',
             accessorFn: (m) => (m.joined ? 'active' : 'pending'),
-            cell: ({ row: { original: m } }) => <StatusBadge status={m.joined ? 'Active' : 'Pending'} colors={{ active: 'bg-green-100 text-green-700', pending: 'bg-amber-100 text-amber-700' }} />,
+            cell: ({ row: { original: m } }) => <StatusBadge status={m.joined ? 'Active' : 'Pending'} colors={{ active: 'success', pending: 'warning' }} />,
         },
     ];
 
