@@ -44,6 +44,16 @@ class DashboardRealDataTest extends TestCase
             ->where('stats.aps_total', 2));
     }
 
+    public function test_each_property_card_gets_its_access_points_online_count(): void
+    {
+        AccessPoint::factory()->create(['property_id' => $this->property->id, 'status' => 'online']);
+        AccessPoint::factory()->create(['property_id' => $this->property->id, 'status' => 'offline']);
+
+        $this->actingAs($this->host)->get(route('host.properties.index'))->assertInertia(fn ($page) => $page
+            ->where('properties.0.access_points_count', 2)
+            ->where('properties.0.access_points_online_count', 1));
+    }
+
     public function test_properties_export_as_csv(): void
     {
         $csv = $this->actingAs($this->host)->get(route('host.properties.export'))->assertOk()->streamedContent();
