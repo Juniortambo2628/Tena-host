@@ -361,6 +361,11 @@ Route::prefix('portal')->name('portal.')->group(function () {
     Route::post('/connect', [WifiPortalController::class, 'connect'])->name('connect');
     // An event sponsor's link: counted for their report, then redirected.
     Route::get('/sponsor/{event}', [WifiPortalController::class, 'sponsor'])->middleware('throttle:60,1')->name('sponsor');
+    // The portal set to https://tena-fi.com/portal on a controller that still appends
+    // its own path (/portal/guest/s/<site>/?id=...): forward like /guest/s/{site}.
+    Route::get('/guest/s/{site}', [WifiPortalController::class, 'unifiPath'])
+        ->where('site', '[A-Za-z0-9_-]+')
+        ->name('unifi-path-under-portal');
 });
 
 // UniFi controllers that append their own path (http://<portal>/guest/s/<site>/?id=...)
